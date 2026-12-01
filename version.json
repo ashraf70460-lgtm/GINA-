@@ -1,0 +1,19 @@
+{
+  "appVersion": "3.0.0",
+  "build": "202612011745",
+  "notes": "New design, COPD-style patient chart, summary and care plan (English/Arabic), dashboard, emergency mode, settings, installable app with offline use and automatic updates",
+  "guideline": {
+    "id": "GINA 2026",
+    "year": 2026,
+    "version": null,
+    "published": "2026-05"
+  },
+  "latestKnownGuideline": {
+    "year": 2026,
+    "version": null,
+    "title": "GINA 2026 Strategy Report",
+    "url": "https://ginasthma.org/reports/",
+    "detectedAt": "2026-12-01T00:00:00Z"
+  },
+  "guidelineCheckedAt": "2026-12-01T00:00:00Z"
+}

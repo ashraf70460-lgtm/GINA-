@@ -1,0 +1,49 @@
+name: GINA guideline watch
+
+# Every Monday, check ginasthma.org for a newer GINA Strategy Report.
+# If one is found: record it in version.json (the app shows a banner after Vercel redeploys)
+# and open an issue so the clinical content is reviewed before it changes.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: check
+        run: node .github/scripts/check-gina.mjs
+      - name: Record the new report in version.json
+        if: steps.check.outputs.found == 'true'
+        run: |
+          git config user.name "guideline-watch"
+          git config user.email "actions@users.noreply.github.com"
+          git add version.json
+          git commit -m "Guideline watch: ${{ steps.check.outputs.title }} detected"
+          git push
+      - name: Open a review issue
+        if: steps.check.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "New GINA report detected: ${{ steps.check.outputs.title }}" \
+            --body "The weekly guideline watch found **${{ steps.check.outputs.title }}**: ${{ steps.check.outputs.url }}
+
+          The app now shows a banner, but its content still follows the previous GINA report until it is reviewed.
+
+          To update the app:
+          1. Download the new report PDF.
+          2. Give it to Claude with: *Update the GINA asthma app to this report* (a new content/gina-YYYY/ edition folder).
+          3. Review the changes, then merge. Vercel publishes automatically and every open copy of the app shows an update banner.
+
+          Dr. Ashraf Ahmed"
