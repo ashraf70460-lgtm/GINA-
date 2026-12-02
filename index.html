@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="GINA 2026 asthma learning, bedside tools, patient follow-up and reports. Developed by Dr. Ashraf Ahmed.">
 <meta name="author" content="Dr. Ashraf Ahmed">
-<meta name="theme-color" content="#0F2F66">
+<meta name="theme-color" content="#1F5FA8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Asthma Mastery">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -18,7 +17,7 @@
 <title>GINA Asthma Mastery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: sticky header + left rail (desktop) / bottom tab bar (phone); content column max 1080px.
    Palette: airway blue as primary, GINA step-orange as accent, Track 1 teal, Track 2 violet; zones green/amber/red. */
@@ -225,9 +224,6 @@ li{margin:.18rem 0}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
 .opt.right{border-color:var(--good);background:var(--good-bg)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.leitner{display:flex;gap:6px;align-items:flex-end;height:70px}
-.leitner div{flex:1;background:var(--surface2);border-radius:6px 6px 2px 2px;position:relative;min-height:6px}
-.leitner div i{position:absolute;left:0;right:0;bottom:0;background:var(--primary);border-radius:6px 6px 2px 2px}
 
 /* patients */
 .flags{display:flex;flex-wrap:wrap;gap:6px}
@@ -290,170 +286,80 @@ li{margin:.18rem 0}
   #wm span{color:rgba(0,0,0,.07)}
 }
 
-/* ===================== v3 design: gradient app bar, top nav, softer cards ===================== */
-:root{ --hdr1:#0F2F66; --hdr2:#1F5FA8; --hdr3:#0E8A9A; --bg:#F1F5FA; --r:14px; --emg:#D93636;
-  --shadow:0 1px 2px rgba(15,47,102,.05),0 8px 24px rgba(15,47,102,.07); }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --hdr1:#081733; --hdr2:#123566; --hdr3:#0A5560; --emg:#E5484D; }}
-:root[data-theme="dark"]{ --hdr1:#081733; --hdr2:#123566; --hdr3:#0A5560; --emg:#E5484D; }
-
-.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;color:#fff;
-  background:linear-gradient(110deg,var(--hdr1) 0%,var(--hdr2) 55%,var(--hdr3) 100%);box-shadow:0 6px 20px rgba(10,30,70,.18)}
-.appbar-in{display:flex;align-items:center;gap:14px;max-width:1280px;margin:0 auto;padding-block:10px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.appbar .brand{color:#fff}
-.appbar .brand small{color:rgba(255,255,255,.75)}
-.logo-tile{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;flex:none}
-.topnav{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}
-.topnav a{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.86);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 11px;border-radius:999px;white-space:nowrap}
-.topnav a:hover{background:rgba(255,255,255,.12);color:#fff}
-.topnav a.on{background:rgba(255,255,255,.2);color:#fff}
-.topnav a.emg{background:var(--emg);color:#fff}
-.hdr-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
-.appbar .search{max-width:230px}
-.appbar .search input[type=text]{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff}
-.appbar .search input::placeholder{color:rgba(255,255,255,.72)}
-.appbar .search svg{color:rgba(255,255,255,.8)}
-.hbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap;text-decoration:none}
-.hbtn:hover{background:rgba(255,255,255,.2)}
-.hbtn.install{background:#fff;color:#0F2F66;border-color:#fff}
-.hbtn.emg-ico{background:var(--emg);border-color:var(--emg);display:none}
-.dr-chip{font-family:var(--f-display);font-weight:700;font-size:.82rem;white-space:nowrap;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
-@media (max-width:1180px){.dr-chip{display:none}.appbar .search{max-width:170px}}
-@media (max-width:960px){
-  .topnav,.appbar .search{display:none}
-  .hbtn.emg-ico{display:inline-flex}
-  .hbtn .lbl{display:none}
-  .appbar-in{gap:10px}
-}
-@media (max-width:420px){.appbar .brand small{display:none}.appbar .brand b{font-size:1rem}}
-
-.shell{display:block;max-width:none}
-.rail{display:none!important}
-.wrap{max-width:1240px}
-main{padding-block:20px 112px}
-.card{border-radius:var(--r);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 75%,transparent)}
-.kpi,.qt,.mod,.prow,.tlist a{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 75%,transparent);border-radius:var(--r)}
-h1{font-size:clamp(1.55rem,3.4vw,2.15rem)}
+/* ===== v4: same layout as v2, cleaner and a little more stylish ===== */
+:root{--r:14px;--shadow:0 1px 2px rgba(20,33,61,.05),0 6px 20px rgba(20,33,61,.06);--grad:linear-gradient(120deg,#1F5FA8,#0E8A9A)}
+.top{border-bottom:0;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(20,33,61,.04)}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.brand .logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(31,95,168,.28)}
+.card{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.qt,.mod{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--r);transition:transform .15s ease,border-color .15s ease}
+.qt:hover,.mod:hover{transform:translateY(-2px)}
+.rail a.on{background:var(--info-bg);box-shadow:none;color:var(--primary)}
 .btn{border-radius:10px}
-
-/* mobile tab bar */
-@media (max-width:960px){
-  .tabbar{background:var(--surface);box-shadow:0 -4px 18px rgba(15,47,102,.08)}
-  .tabbar a.on{color:var(--primary)}
-  .tabbar a.on svg{background:var(--info-bg);border-radius:10px;padding:2px 8px;width:40px;box-sizing:content-box}
-}
-
-/* page heads, greeting */
-.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-.pulse{border-radius:18px;padding:20px;color:#fff;background:linear-gradient(120deg,var(--hdr2),var(--hdr3));box-shadow:var(--shadow);margin-bottom:16px;position:relative;overflow:hidden}
-.pulse h1{color:#fff}
-.pulse .eyebrow{color:rgba(255,255,255,.8)}
-.pulse p{color:rgba(255,255,255,.9)}
-.pulse .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
-.pulse .btn{background:#fff;color:#0F2F66}
-.pulse svg.bg{position:absolute;right:-10px;top:-10px;width:200px;height:200px;opacity:.12}
-
-/* quick action tiles */
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0}
-.act{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
-.act b{font-family:var(--f-display);font-size:1rem}
-.act span{font-size:.82rem;color:var(--muted)}
-.act .ai{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--info-bg);color:var(--primary);margin-bottom:4px}
-.act.emg .ai{background:var(--bad-bg);color:var(--bad)}
-.act:hover{border-color:var(--primary)}
-
-/* avatars, rings, status lights */
-.av{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--hdr2),var(--hdr3));color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-display);flex:none}
-.prow3{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
-.prow3:hover{border-color:var(--primary)}
-.badge-demo{font-size:.7rem;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--warn-bg);color:var(--warn);margin-left:6px}
-.ring{position:relative;width:64px;height:64px;flex:none}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:.95rem}
-.doms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
-.dom{display:flex;gap:10px;align-items:flex-start}
-.ld{width:14px;height:14px;border-radius:50%;margin-top:4px;flex:none;background:var(--line)}
-.ld.good{background:var(--good)}.ld.warn{background:var(--warn)}.ld.bad{background:var(--bad)}.ld.info{background:var(--primary)}
-.dom b{display:block;font-size:.95rem}
-.dom span{font-size:.84rem;color:var(--muted)}
-.pt-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.pt-head .pt-ico{width:64px;height:64px;border-radius:16px;background:var(--info-bg);display:grid;place-items:center;flex:none}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tag{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--ink)}
-.tag.good{background:var(--good-bg);color:var(--good)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad);color:#fff}.tag.info{background:var(--info-bg);color:var(--primary)}
-
-/* recommendations, records */
-.recs{display:flex;flex-direction:column;gap:8px}
-.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-.prio{font-weight:800;font-size:.7rem;border-radius:6px;padding:3px 7px;white-space:nowrap;margin-top:2px}
-.p1{background:var(--bad-bg);color:var(--bad)}.p2{background:var(--warn-bg);color:var(--warn)}.p3{background:var(--info-bg);color:var(--primary)}
-.rec small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
-.rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
-.rtile{text-align:left;cursor:pointer;border:1px solid var(--line);background:color-mix(in srgb,var(--surface2) 45%,var(--surface));border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:3px}
-.rtile:hover{border-color:var(--primary)}
-.rtile b{font-size:.95rem}.rtile span{font-size:.8rem;color:var(--muted)}
-.vrow{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.vrow small{display:block;color:var(--muted);font-size:.82rem}
-.chk-done{color:var(--good);font-weight:800}.chk-miss{color:var(--bad);font-weight:800}
-.cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
-
-/* emergency */
-.emg-hero{background:linear-gradient(110deg,#8F1D1D,var(--emg));color:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px}
-.emg-hero h1{color:#fff}
-.emg-hero p{color:rgba(255,255,255,.92)}
-.lt-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:10px}
-.lt-list span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 10px;font-weight:700;font-size:.9rem}
-
-/* update banner, install sheet */
+.view{animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.qt:hover,.mod:hover{transform:none}.flip-in{transition:none!important}}
+.hbtn-install{border:0;background:var(--grad);color:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+@media (max-width:640px){.hbtn-install .lbl{display:none}.hbtn-install{padding:8px 10px}}
 #ubar:empty{display:none}
-#ubar{max-width:1240px;margin:0 auto 12px}
+#ubar{margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
 .ub{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-radius:12px;padding:10px 14px;background:var(--info-bg);border:1px solid var(--line);font-weight:600}
 .ub.warn{background:var(--warn-bg)}
-.steps-list{margin:8px 0 0;padding-left:1.2rem}
-.steps-list li{margin:.35rem 0}
+.steps-list{margin:6px 0 0;padding-left:1.2rem}.steps-list li{margin:.35rem 0}
 
-/* timeline */
-.tl text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
-
-/* Arabic report */
-[dir="rtl"]{font-family:"Noto Sans Arabic",var(--f-body)}
-[dir="rtl"] ul,[dir="rtl"] ol{padding-left:0;padding-right:1.25rem}
-[dir="rtl"] .rec{text-align:right}
-[dir="rtl"] .tbl th,[dir="rtl"] .tbl td{text-align:right}
-
-@media print{
-  .appbar,.tabbar,.noprint,#ubar{display:none!important}
-  .card,.report-card{box-shadow:none}
-  body{background:#fff}
-}
-
-/* v3 fixes and additions */
-.dom>span>b{color:var(--ink)}
-.dom>span>span{display:block}
-.appbar .ed-badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
-.hbtn.srch{display:none}
-@media (max-width:960px){
-  .hbtn.srch{display:inline-flex}
-  .appbar-in{flex-wrap:wrap}
-  .appbar.ss .search{display:block;order:9;flex-basis:100%;max-width:none;margin:2px 0 4px}
-}
-
-.appbar .hbtn{color:#fff}
-.appbar .hbtn.install,.appbar .hbtn.install *{color:#0F2F66!important}
-.hbtn .sr,.hbtn .lbl.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.appbar .brand small{display:none}
-@media (min-width:1300px){.appbar .brand small{display:block}}
-.dash-grid{align-items:start}
-.topnav{flex-wrap:nowrap}
-.appbar .brand{gap:10px}
-@media (max-width:1360px){.appbar .ed-badge{display:none}.appbar .search{max-width:170px}}
-@media (max-width:1100px){.topnav a{padding:6px 8px}.appbar .search{max-width:130px}}
-@media (max-width:560px){.hbtn.gear,.hbtn.thm{display:none}.hbtn{padding:6px 10px}}
-.menu-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.menu-list a{display:flex;gap:12px;align-items:center;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
-.menu-list a b{display:block;font-family:var(--f-display)}
-.menu-list a span span{font-size:.84rem;color:var(--muted)}
-.menu-list a .ai{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--info-bg);color:var(--primary);flex:none}
-.menu-list a.emg .ai{background:var(--bad-bg);color:var(--bad)}
+/* study */
+.stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px}
+.stat-strip>div{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.stat-strip span{font-size:.88rem;color:var(--muted)}.stat-strip b{color:var(--ink)}
+.big-n{font-family:var(--f-display);font-size:2rem;font-weight:800;line-height:1;min-width:52px;text-align:center;color:var(--primary)}
+.big-n small{font-size:1rem}
+.ring{position:relative;flex:none}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:.95rem}
+.qt .eyebrow{margin-bottom:2px}
+.qt.hero-q{background:var(--grad);border:0;color:#fff}.qt.hero-q span,.qt.hero-q .eyebrow{color:rgba(255,255,255,.85)}
+.mod-table{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.mt-h,.mt-r{display:grid;grid-template-columns:minmax(150px,1.4fr) 1fr 1fr 1fr auto;gap:14px;align-items:center;padding:10px 14px}
+.mt-h{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface2)}
+.mt-r{border-top:1px solid var(--line)}
+.mt-r .bar{margin:0;display:block}.mt-r .bar i{display:block;height:100%}.mt-r small{font-size:.78rem;color:var(--muted)}
+.mt-name{display:flex;gap:8px;align-items:center;font-weight:700}.mt-name .dot{width:10px;height:10px;border-radius:50%;background:var(--mc);flex:none}
+@media (max-width:760px){.mt-h{display:none}.mt-r{grid-template-columns:1fr 1fr;gap:6px 14px}.mt-name{grid-column:1/-1}.mt-r>span:last-child{grid-column:1/-1;justify-content:flex-start!important}}
+.flip{perspective:1400px;cursor:pointer;outline:none}
+.flip-in{position:relative;min-height:260px;transition:transform .45s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-top:5px solid var(--mc,var(--primary));overflow:auto}
+.flip .back{transform:rotateY(180deg)}
+.flip .q{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:700;line-height:1.3}
+.flip .q.sm{font-size:.95rem;color:var(--muted);font-weight:600}
+.flip .a{font-size:1.08rem;line-height:1.55}
+.flip .hint{font-size:.85rem}
+.flip:focus-visible .face{outline:3px solid var(--accent);outline-offset:2px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;transition:opacity .2s}
+.grade.hide{opacity:0;pointer-events:none;height:0;margin:0;overflow:hidden}
+.grade .g{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.grade .g b{font-size:.95rem}.grade .g small{font-size:.75rem;color:var(--muted)}
+.grade .g kbd{position:absolute;top:4px;right:6px;font-size:.65rem;color:var(--muted);font-family:var(--f-mono)}
+.grade .g0{border-color:var(--bad)}.grade .g0 b{color:var(--bad)}
+.grade .g1{border-color:var(--warn)}.grade .g1 b{color:var(--warn)}
+.grade .g2{border-color:var(--good);background:var(--good-bg)}.grade .g2 b{color:var(--good)}
+.grade .g3{border-color:var(--primary)}.grade .g3 b{color:var(--primary)}
+.star-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-weight:700;font-size:.82rem;cursor:pointer;color:var(--muted)}
+.star-btn.on{color:#C98A10;border-color:#C98A10}
+.kbd-hint{font-size:.78rem;text-align:center;margin-top:10px}
+@media (hover:none){.kbd-hint,.grade .g kbd{display:none}}
+.qcard{border-top:4px solid var(--primary)}
+.qtext{font-size:1.08rem;font-weight:600;margin:8px 0 10px;line-height:1.45}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--primary);background:var(--info-bg)}
+.opt .ol{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface2);font-weight:800;font-size:.85rem}
+.opt.right .ol{background:var(--good);color:#fff}.opt.wrong .ol{background:var(--bad);color:#fff}
+.opt.picked{border-color:var(--primary);background:var(--info-bg)}.opt.picked .ol{background:var(--primary);color:#fff}
+.opt.dim{opacity:.6}
+.right-a{color:var(--good);font-weight:600}.wrong-a{color:var(--bad);font-weight:600}
+.case-flow .past{opacity:.85;border-left:4px solid var(--line)}
+.selftest{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:var(--r);background:var(--info-bg);border:1px solid var(--line)}
+.selftest summary{cursor:pointer;font-weight:700;margin-top:4px}
+.selftest details p{margin:.4rem 0 0}
+.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 
 </style>
 
@@ -461,30 +367,27 @@ h1{font-size:clamp(1.55rem,3.4vw,2.15rem)}
 <body>
 <div id="wm" aria-hidden="true"></div>
 
-<header class="appbar" id="appbar">
-  <div class="appbar-in">
+<header class="top">
+  <div class="top-in">
     <a class="brand" href="#home" aria-label="GINA Asthma Mastery home">
-      <span class="logo-tile"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v12M20 18c0 6-8 6-10 14M20 18c0 6 8 6 10 14M14 25c-3 0-5 2-6 4M26 25c3 0 5 2 6 4" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></span>
-      <span><b>Asthma Mastery</b><small>GINA 2026 · Learn · Assess · Manage</small></span>
+      <span class="logo"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v12M20 18c0 6-8 6-10 14M20 18c0 6 8 6 10 14M14 25c-3 0-5 2-6 4M26 25c3 0 5 2 6 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+      <span><b>Asthma Mastery</b><small>Learn · Assess · Manage · Follow-up</small></span>
     </a>
     <a class="ed-badge" id="edBadge" href="#updates">GINA 2026</a>
-    <nav class="topnav" id="topnav" aria-label="Main"></nav>
-    <div class="hdr-actions">
-      <div class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="q" type="text" placeholder="Search topics, tools, doses…" aria-label="Search">
-      </div>
-      <button class="hbtn srch" id="srchBtn" type="button" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <a class="hbtn emg-ico" href="#emergency" aria-label="Emergency mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg></a>
-      <button class="hbtn install" id="installBtn" type="button" data-a="install" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">Install app</span></button>
-      <button class="hbtn thm" id="themeBtn" type="button" aria-label="Theme: auto, light or dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl sr" id="themeLbl">Auto theme</span></button>
-      <a class="hbtn gear" href="#settings" aria-label="Settings" title="Settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></a>
-      <span class="dr-chip" title="Developer">Dr. Ashraf Ahmed</span>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="text" placeholder="Search topics, tools, doses…" aria-label="Search">
     </div>
+    <button class="hbtn-install" id="installBtn" type="button" data-a="install" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">Install app</span></button>
+    <span class="wm-tag" title="Developer">Dr. Ashraf Ahmed</span>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme" title="Theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
 <div class="shell">
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
   <main><div class="wrap"><div id="ubar" role="status"></div></div><div class="wrap" id="view"><p class="muted">Loading GINA content…</p></div></main>
 </div>
 
@@ -527,11 +430,13 @@ async function loadEdition(id){
   return window.GINA.editions[id];
 }
 function mergeConsultant(E){
-  const C=E.consultant; if(!C||E._merged) return E;
+  const C=E.consultant; if(E._merged) return E;
+  if(!C){ const B=E.studybank; if(B){ ["flashcards","mcqs","cases"].forEach(k=>(B[k]||[]).forEach(x=>{ if(!E.learning[k].some(y=>y.id===x.id)) E.learning[k].push(x); })); } E._merged=true; return E; }
   const mods=E.meta.modules.concat(C.modules.filter(m=>!E.meta.modules.some(x=>x.id===m.id)));
   E.meta.modules = C.order.map(id=>mods.find(m=>m.id===id)).filter(Boolean).concat(mods.filter(m=>!C.order.includes(m.id)));
   C.topics.forEach(t=>{ if(!E.topics.some(x=>x.id===t.id)) E.topics.push(t); });
-  if(C.learning){ ["flashcards","mcqs"].forEach(k=>C.learning[k].forEach(x=>{ if(!E.learning[k].some(y=>y.id===x.id)) E.learning[k].push(x); })); }
+  const B=E.studybank; if(B){ ["flashcards","mcqs","cases"].forEach(k=>(B[k]||[]).forEach(x=>{ if(!E.learning[k].some(y=>y.id===x.id)) E.learning[k].push(x); })); }
+  if(C&&C.learning){ ["flashcards","mcqs"].forEach(k=>C.learning[k].forEach(x=>{ if(!E.learning[k].some(y=>y.id===x.id)) E.learning[k].push(x); })); }
   E._merged=true; return E;
 }
 const edInfo = id => CFG.editions.find(e=>e.id===id);
@@ -540,17 +445,13 @@ const isArchive = () => S.edId !== CFG.activeEdition;
 /* ================= watermark ================= */
 (function(){ const w=$("#wm"); let h=""; for(let i=0;i<48;i++) h+=`<span>${AUTHOR}</span>`; w.innerHTML=h; })();
 
-/* ================= theme (auto / light / dark) ================= */
+/* ================= theme ================= */
 (function(){
-  const apply=t=>{ if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t); else document.documentElement.removeAttribute("data-theme"); };
-  apply(store.get("theme","auto"));
+  const t = store.get("theme", null); if(t) document.documentElement.setAttribute("data-theme", t);
   $("#themeBtn").addEventListener("click", ()=>{
-    const order=["auto","light","dark"], cur=store.get("theme","auto")||"auto", nx=order[(order.indexOf(cur)+1)%3];
-    store.set("theme", nx); apply(nx); const l=$("#themeLbl"); if(l) l.textContent = nx==="auto"?"Auto theme":nx==="dark"?"Dark theme":"Light theme"; toast(l?l.textContent:nx);
-    $$("[data-th]").forEach(b=>b.classList.toggle("on", b.dataset.th===nx));
+    const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light");
+    const nx = cur==="dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", nx); store.set("theme", nx);
   });
-  const l=$("#themeLbl"), t=store.get("theme","auto"); if(l) l.textContent = t==="dark"?"Dark theme":t==="light"?"Light theme":"Auto theme";
-  $("#srchBtn").addEventListener("click", ()=>{ const b=$("#appbar"); b.classList.toggle("ss"); if(b.classList.contains("ss")) $("#q").focus(); });
 })();
 
 /* ================= icons ================= */
@@ -558,9 +459,7 @@ const ICON = {
   home:'<path d="M3 11 12 4l9 7v9H5v-9"/>', learn:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a3 3 0 0 0-3 3v12"/>',
   tools:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',
   patients:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.6c2 .7 3 2.6 3 5.4"/>',
-  study:'<path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/>', updates:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
-  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>', menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
-  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+  study:'<path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/>', updates:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>'
 };
 const ic = (n,s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -602,19 +501,17 @@ const TOOLS = [
 function nav(){
   const r = location.hash.slice(1) || "home";
   const top = r.startsWith("m-")||r.startsWith("t-")||r==="learn" ? "learn"
-    : r.startsWith("tool")? "tools" : (r.startsWith("p")||r.startsWith("r-")||r.startsWith("s-")) ? "patients" : r.startsWith("study") ? "study"
-    : ["updates","search","emergency","settings","menu"].includes(r) ? r : "home";
-  const items = [["home","Dashboard","home"],["patients","Patients","patients"],["learn","Learn","learn"],["tools","Tools","tools"],["study","Study","study"]];
-  $("#topnav").innerHTML = items.map(([k,l])=>`<a href="#${k}" class="${top===k?"on":""}">${l}</a>`).join("") + `<a href="#emergency" class="emg">${ic("alert",15)}Emergency</a>`;
-  const tabs = [["home","Home","home"],["patients","Patients","patients"],["learn","Learn","learn"],["tools","Tools","tools"],["menu","More","menu"]];
-  const inMenu = ["study","updates","settings","emergency","menu","search"].includes(top);
-  $("#tabbar").innerHTML = tabs.map(([k,l,i])=>`<a href="#${k}" class="${(k==="menu"?inMenu:top===k)?"on":""}">${ic(i)}<span>${l}</span></a>`).join("");
-  if(r!=="search") { const b=$("#appbar"); if(b) b.classList.remove("ss"); }
+    : r.startsWith("tool")? "tools" : (r.startsWith("p")||r.startsWith("r-")) ? "patients" : r.startsWith("study") ? "study" : r==="updates"||r==="search" ? r : "home";
+  const items = [["home","Dashboard"],["learn","Learn"],["tools","Tools"],["patients","Patients"],["study","Study"]];
+  $("#tabbar").innerHTML = items.map(([k,l])=>`<a href="#${k}" class="${top===k?"on":""}">${ic(k)}<span>${l}</span></a>`).join("");
+  const mods = S.E.meta.modules;
+  const curMod = r.startsWith("m-") ? r.slice(2) : r.startsWith("t-") ? (S.E.topics.find(t=>t.id===r.slice(2))||{}).module : null;
+  $("#rail").innerHTML =
+    items.map(([k,l])=>`<a href="#${k}" class="${top===k&&!curMod?"on":""}">${ic(k,18)}${l}</a>`).join("") +
+    `<a href="#updates" class="${top==="updates"?"on":""}">${ic("updates",18)}Update Centre</a>` +
+    `<div class="grp">Modules</div>` +
+    mods.map(m=>`<a href="#m-${m.id}" class="sub ${curMod===m.id?"on":""}" style="--mc:var(--c-${m.color})"><span class="dot"></span>${esc(m.title)}</a>`).join("");
 }
-let V_MENU; V_MENU = () => shell(`<div class="page-head"><div><span class="eyebrow">More</span><h1>Menu</h1></div></div>
-  <div class="menu-list">${[["#emergency","Emergency mode","Acute asthma: severity, doses, transfer","alert","emg"],["#study","Study","Flashcards, quizzes, cases","study",""],["#updates","Update Centre","Editions, what's new, archive","updates",""],["#settings","Settings","Install, backup, theme, demo data","settings",""],["#search","Search","Topics, tools and doses","learn",""]]
-   .map(x=>`<a class="${x[4]}" href="${x[0]}"><span class="ai">${ic(x[3])}</span><span><b>${x[1]}</b><span>${x[2]}</span></span></a>`).join("")}</div>
-  <h3 style="margin:18px 0 10px">Learning modules</h3><div class="menu-list">${S.E.meta.modules.map(m=>`<a href="#m-${m.id}"><span class="ai" style="background:color-mix(in srgb,var(--c-${m.color}) 16%,transparent);color:var(--c-${m.color})">${ic("learn",18)}</span><span><b>${esc(m.title)}</b><span>${prog.modulePct(m.id)}% studied</span></span></a>`).join("")}</div>`);
 
 /* ================= progress ================= */
 const prog = {
@@ -689,6 +586,7 @@ V.topic = id => {
     ${t.widget?`<div><div class="eyebrow">Algorithm / tool</div><div class="widget" data-w="${t.widget}"></div></div>`:""}
     ${t.body?`<div class="body">${t.body}</div>`:""}
     ${t.pearls&&t.pearls.length?`<div class="pearls"><div class="eyebrow">Pearls &amp; pitfalls</div><ul>${t.pearls.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
+    ${topicSelfTest(t)}
     <div class="row sp noprint">
       <button class="btn ${done?"ghost":""}" id="markBtn">${done?"✓ Studied — undo":"Mark as studied"}</button>
       ${canPrint?`<button class="btn ghost" onclick="window.print()">Print</button>`:""}
@@ -1667,7 +1565,7 @@ V.dash = () => {
   const steps=["1","2","3","4","5"].map(s=>({label:"Step "+s, value:lv.filter(x=>x.l&&String(x.l.step)===s).length}));
   const att=lv.filter(x=>P.score(x.p)>0).sort((a,b)=>P.score(b.p)-P.score(a.p)).slice(0,6);
   const upcoming=lv.filter(x=>x.l&&x.l.next).sort((a,b)=>a.l.next.localeCompare(b.l.next)).slice(0,6);
-  const box=store.get("leitner_"+S.edId,{}), mastered=E.learning.flashcards.filter(c=>(box[c.id]||1)>=5).length, ql=store.get("quizlog_"+S.edId,{right:0,total:0});
+  const mastered=E.learning.flashcards.filter(c=>SRS.mastered(c.id)).length, qv=Object.values(QSTAT.all()), ql={right:qv.reduce((a,x)=>a+x.right,0),total:qv.reduce((a,x)=>a+x.seen,0)};
   const studied=Object.keys(prog.studied()).length;
   const quick=["initial","control","steps","spiro","severity","plan","bio","bioresp","ocsx","pheno","ics","device"].map(id=>TOOLS.find(t=>t.id===id)).filter(Boolean);
   const notice = store.get("notice_ok",false) ? "" : `<div class="callout row sp" id="noticeBox" style="align-items:center"><span>Educational and decision-support tool based on ${esc(edInfo(S.edId).label)}. It does not replace clinical judgement. Patient records stay on this device; use initials or IDs only.</span><button class="btn ghost sm" data-a="noticeok">Dismiss</button></div>`;
@@ -1861,80 +1759,394 @@ V.report = (pid, type) => {
 
 
 /* =====================================================================
-   STUDY
+   STUDY v4: spaced-repetition flashcards, quiz modes, cases, statistics
 ===================================================================== */
 const L = () => S.E.learning;
-V.study = () => {
-  const box=store.get("leitner_"+S.edId,{}), cards=L().flashcards, counts=[0,0,0,0,0];
-  cards.forEach(c=>counts[Math.min(4,(box[c.id]||1)-1)]++);
-  const qs=store.get("quizlog_"+S.edId,{right:0,total:0}), mods=S.E.meta.modules;
-  return shell(`<h1>Study</h1><p class="muted">Spaced-repetition flashcards, board-style MCQs and step-through clinical cases.</p>
-  <div class="grid g3" style="margin-top:14px">
-    <a class="qt" href="#study-flash-all"><b>Flashcards</b><span>${cards.length} cards · Leitner boxes</span><div class="leitner" aria-label="Cards per box">${counts.map(c=>`<div><i style="height:${Math.max(4,100*c/cards.length)}%"></i></div>`).join("")}</div><span style="font-size:.76rem">Box 1 → Box 5 (mastered: ${counts[4]})</span></a>
-    <a class="qt" href="#study-quiz-all"><b>MCQ quiz</b><span>${L().mcqs.length} questions · 10 per round</span><span class="big num" style="font-size:1.6rem;color:var(--ink)">${qs.total?Math.round(100*qs.right/qs.total)+"%":"—"}</span><span style="font-size:.76rem">${qs.right}/${qs.total} correct overall</span></a>
-    <a class="qt" href="#study-quiz-new"><b>What's new ${esc(S.edId)} quiz</b><span>Questions on this edition's changes</span><span class="pill new" style="align-self:flex-start">NEW</span></a>
-    <a class="qt" href="#study-cases"><b>Clinical cases</b><span>${L().cases.length} cases: diagnosis → step → follow-up</span></a>
-  </div>
-  <div class="section-h"><h2>Progress by module</h2></div>
-  <div class="grid g2">${mods.map(m=>{ const pct=prog.modulePct(m.id), ql=store.get("quizmod_"+S.edId,{})[m.id]; return `<div class="card" style="--mc:var(--c-${m.color})"><div class="row sp"><b>${esc(m.title)}</b><a href="#study-quiz-${m.id}" style="font-size:.85rem">Quiz</a></div><div class="bar"><i style="width:${pct}%"></i></div><span class="muted" style="font-size:.8rem">${pct}% topics studied${ql?` · best quiz ${ql}%`:""}</span></div>`; }).join("")}</div>`);
+const SK = k => k+"_"+S.edId;                       // per-edition storage key
+const dayN = d => Math.floor(new Date((d||today())+"T00:00:00").getTime()/864e5);
+const SRS = {
+  all(){ return store.get(SK("srs"),{}); },
+  save(x){ store.set(SK("srs"),x); },
+  card(id){ return this.all()[id] || null; },
+  isDue(id){ const c=this.card(id); return !c || c.due<=dayN(); },
+  isNew(id){ return !this.card(id); },
+  mastered(id){ const c=this.card(id); return !!c && c.int>=21; },
+  preview(id, g){ const c=this.card(id)||{ef:2.5,int:0,reps:0}; return this.next(c,g).int; },
+  next(c, g){ // g: 0 again, 1 hard, 2 good, 3 easy  (simplified SM-2)
+    let {ef=2.5,int=0,reps=0,lapses=0}=c;
+    if(g===0){ lapses++; reps=0; int=0; ef=Math.max(1.3,ef-0.2); }
+    else if(reps===0){ int = g===1?1 : g===2?1 : 3; reps=1; if(g===3) ef+=0.15; }
+    else if(reps===1){ int = g===1?3 : g===2?6 : 9; reps=2; if(g===1) ef=Math.max(1.3,ef-0.15); if(g===3) ef+=0.15; }
+    else { const base=Math.max(1,int); int = Math.round(g===1? base*1.2 : g===2? base*ef : base*ef*1.3); reps++; if(g===1) ef=Math.max(1.3,ef-0.15); if(g===3) ef+=0.15; }
+    return {ef:Math.round(ef*100)/100,int,reps,lapses,due:dayN()+int,last:today()};
+  },
+  rate(id,g){ const a=this.all(); a[id]=this.next(a[id]||{},g); this.save(a); }
 };
-function pool(filter, arr){ return filter==="all"?arr: filter==="new"?arr.filter(x=>x.tag==="new"+S.edId): arr.filter(x=>x.m===filter); }
-V.flash = filter => shell(`<div class="crumbs"><a href="#study">Study</a>›<span>Flashcards</span></div><div id="fc"></div>`);
+const STAR = {
+  all(){ return store.get(SK("star"),{}); },
+  has(id){ return !!this.all()[id]; },
+  toggle(id){ const a=this.all(); if(a[id]) delete a[id]; else a[id]=1; store.set(SK("star"),a); return !!a[id]; }
+};
+const QSTAT = {
+  all(){ return store.get(SK("qstat"),{}); },
+  log(id, ok){ const a=this.all(), s=a[id]||{seen:0,right:0}; s.seen++; if(ok) s.right++; s.last=ok?1:0; s.at=today(); a[id]=s; store.set(SK("qstat"),a); }
+};
+function studyDay(){ const st=store.get("streak",{last:null,n:0}), t=today(); if(st.last===t) return st;
+  const y=new Date(); y.setDate(y.getDate()-1); const ys=y.toISOString().slice(0,10);
+  const n = st.last===ys ? st.n+1 : 1; const o={last:t,n,best:Math.max(n,st.best||0)}; store.set("streak",o); return o; }
+function streakNow(){ const st=store.get("streak",{last:null,n:0}); const y=new Date(); y.setDate(y.getDate()-1); const ys=y.toISOString().slice(0,10); return (st.last===today()||st.last===ys)?st.n:0; }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pool(filter, arr){
+  if(filter==="all"||!filter) return arr;
+  if(filter==="new") return arr.filter(x=>x.tag==="new"+S.edId);
+  if(filter==="star") return arr.filter(x=>STAR.has(x.id));
+  if(filter==="missed"){ const q=QSTAT.all(); return arr.filter(x=>q[x.id]&&q[x.id].last===0); }
+  if(filter==="unseen"){ const q=QSTAT.all(); return arr.filter(x=>!q[x.id]); }
+  if(filter==="due") return arr.filter(x=>SRS.isDue(x.id));
+  return arr.filter(x=>x.m===filter);
+}
+const filterLabel = f => ({all:"All modules",new:"What's new "+S.edId,star:"Starred",missed:"Missed last time",unseen:"Not yet answered",due:"Due today"})[f] || (modOf(f)||{title:f}).title;
+const filterOpts = (cur, extra) => [["all","All modules"],...extra,["new","What's new "+S.edId]].concat(S.E.meta.modules.map(m=>[m.id,m.title])).map(([v,l])=>`<option value="${v}" ${v===cur?"selected":""}>${esc(l)}</option>`).join("");
+const ivl = d => d<1?"<1 day":d===1?"1 day":d<30?d+" days":d<365?Math.round(d/30)+" mo":Math.round(d/365)+" y";
+
+function moduleStats(){
+  const cards=L().flashcards, qs=L().mcqs, q=QSTAT.all();
+  return S.E.meta.modules.map(m=>{
+    const c=cards.filter(x=>x.m===m.id), mq=qs.filter(x=>x.m===m.id);
+    const seen=mq.filter(x=>q[x.id]), seenN=seen.reduce((s,x)=>s+q[x.id].seen,0), rightN=seen.reduce((s,x)=>s+q[x.id].right,0);
+    return {m, cards:c.length, mastered:c.filter(x=>SRS.mastered(x.id)).length, learned:c.filter(x=>!SRS.isNew(x.id)).length, due:c.filter(x=>SRS.isDue(x.id)&&!SRS.isNew(x.id)).length,
+      qs:mq.length, answered:seen.length, acc: seenN?Math.round(100*rightN/seenN):null, topics:prog.modulePct(m.id)};
+  });
+}
+function ring(pct, size, label){ const s=size||76, r=s/2-6, c=2*Math.PI*r, col=pct>=80?"var(--good)":pct>=50?"var(--warn)":pct>0?"var(--bad)":"var(--line)";
+  return `<div class="ring" style="width:${s}px;height:${s}px"><svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="7"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${s/2} ${s/2})"/></svg><b>${label??pct+"%"}</b></div>`; }
+
+/* ---------- Study hub ---------- */
+V.study = () => {
+  const cards=L().flashcards, mcqs=L().mcqs, q=QSTAT.all();
+  const due=cards.filter(c=>SRS.isDue(c.id)&&!SRS.isNew(c.id)).length, fresh=cards.filter(c=>SRS.isNew(c.id)).length, mastered=cards.filter(c=>SRS.mastered(c.id)).length;
+  const answered=Object.keys(q).length, seenT=Object.values(q).reduce((s,x)=>s+x.seen,0), rightT=Object.values(q).reduce((s,x)=>s+x.right,0);
+  const missed=pool("missed",mcqs).length, stars=pool("star",cards).length+pool("star",mcqs).length;
+  const ms=moduleStats(), weak=ms.filter(x=>x.acc!==null&&x.answered>=3).sort((a,b)=>a.acc-b.acc).slice(0,3).filter(x=>x.acc<80);
+  const hist=store.get(SK("qhist"),[]).slice(-8);
+  return shell(`<div class="row sp"><div><span class="eyebrow">Study</span><h1>Learn by doing</h1><p class="muted">${cards.length} flashcards · ${mcqs.length} questions · ${L().cases.length} clinical cases, all referenced to ${esc(edInfo(S.edId).label)}.</p></div></div>
+  <div class="stat-strip">
+    <div>${ring(cards.length?Math.round(100*mastered/cards.length):0,72)}<span><b>${mastered}</b> cards mastered</span></div>
+    <div>${ring(seenT?Math.round(100*rightT/seenT):0,72, seenT?undefined:"—")}<span><b>${answered}/${mcqs.length}</b> questions answered</span></div>
+    <div><div class="big-n">${due}</div><span>cards due today</span></div>
+    <div><div class="big-n">${streakNow()}<small>🔥</small></div><span>day streak</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <a class="qt hero-q" href="#study-flash-all"><span class="eyebrow">Flashcards</span><b>${due?`Review ${due} due card${due===1?"":"s"}`:fresh?"Learn new cards":"All caught up"}</b><span>${fresh} new · spaced repetition: cards you know come back later, hard ones sooner.</span></a>
+    <a class="qt" href="#study-quiz-all"><span class="eyebrow">Quiz</span><b>Practice questions</b><span>Instant feedback with explanation and GINA reference. Choose module and length.</span></a>
+    <a class="qt" href="#study-exam"><span class="eyebrow">Exam mode</span><b>Timed mock exam</b><span>40 questions, 60 minutes, review at the end, score by module.</span></a>
+    <a class="qt" href="#study-quiz-missed"><span class="eyebrow">Fix mistakes</span><b>Missed questions (${missed})</b><span>Questions you got wrong last time.</span></a>
+    <a class="qt" href="#study-cases"><span class="eyebrow">Cases</span><b>Clinical cases</b><span>${L().cases.length} step-through cases: diagnosis → treatment → follow-up.</span></a>
+    <a class="qt" href="#study-quiz-new"><span class="eyebrow">What's new</span><b>${esc(S.edId)} changes</b><span>${pool("new",mcqs).length} questions and ${pool("new",cards).length} cards on this edition's changes.</span></a>
+  </div>
+  ${weak.length?`<div class="card" style="margin-top:14px"><h3>Focus next</h3><p class="muted" style="font-size:.9rem">Your lowest-scoring modules (at least 3 questions answered):</p><div class="stack" style="gap:8px;margin-top:8px">${weak.map(w=>`<div class="row sp"><span><b>${esc(w.m.title)}</b> <span class="muted">${w.acc}% correct</span></span><span class="row"><a class="btn ghost sm" href="#m-${w.m.id}">Read</a><a class="btn ghost sm" href="#study-flash-${w.m.id}">Cards</a><a class="btn sm" href="#study-quiz-${w.m.id}">Quiz</a></span></div>`).join("")}</div></div>`:""}
+  ${stars?`<div class="row" style="margin-top:12px"><a class="btn ghost sm" href="#study-flash-star">★ Starred cards</a><a class="btn ghost sm" href="#study-quiz-star">★ Starred questions</a></div>`:""}
+  <div class="section-h"><h2>Progress by module</h2></div>
+  <div class="mod-table"><div class="mt-h"><span>Module</span><span>Topics read</span><span>Cards mastered</span><span>Quiz accuracy</span><span></span></div>
+  ${ms.map(x=>`<div class="mt-r" style="--mc:var(--c-${x.m.color})"><span class="mt-name"><i class="dot"></i>${esc(x.m.title)}</span>
+    <span><span class="bar"><i style="width:${x.topics}%"></i></span><small>${x.topics}%</small></span>
+    <span><span class="bar"><i style="width:${x.cards?100*x.mastered/x.cards:0}%;background:var(--good)"></i></span><small>${x.mastered}/${x.cards}</small></span>
+    <span><span class="bar"><i style="width:${x.acc||0}%;background:${x.acc===null?"var(--line)":x.acc>=80?"var(--good)":x.acc>=60?"var(--warn)":"var(--bad)"}"></i></span><small>${x.acc===null?"—":x.acc+"%"} · ${x.answered}/${x.qs}</small></span>
+    <span class="row" style="gap:6px;justify-content:flex-end">${x.cards?`<a class="btn ghost sm" href="#study-flash-${x.m.id}">Cards</a>`:""}${x.qs?`<a class="btn ghost sm" href="#study-quiz-${x.m.id}">Quiz</a>`:""}</span></div>`).join("")}</div>
+  ${hist.length?`<div class="section-h"><h2>Recent quizzes</h2></div><div class="card"><div class="stack" style="gap:6px">${hist.slice().reverse().map(h=>`<div class="row sp" style="font-size:.92rem"><span>${esc(h.date)} · ${esc(h.mode==="exam"?"Exam":"Practice")} · ${esc(filterLabel(h.filter))}</span><b class="num">${h.right}/${h.total} (${Math.round(100*h.right/h.total)}%)</b></div>`).join("")}</div></div>`:""}
+  <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-a="resetstudy">Reset study progress for ${esc(S.edId)}</button></div>`);
+};
+
+/* ---------- Flashcards ---------- */
+V.flash = () => shell(`<div class="crumbs"><a href="#study">Study</a>›<span>Flashcards</span></div><div id="fc"></div>`);
 function runFlash(filter){
-  const el=$("#fc"); const cards=pool(filter,L().flashcards); const box=store.get("leitner_"+S.edId,{});
-  if(!cards.length){ el.innerHTML=`<p>No cards for this filter.</p>`; return; }
-  let order = cards.slice().sort((a,b)=>(box[a.id]||1)-(box[b.id]||1) || Math.random()-.5), i=0, flipped=false;
-  const draw=()=>{ const c=order[i], b=box[c.id]||1;
-    el.innerHTML=`<div class="row sp" style="margin-bottom:10px"><h1>Flashcards</h1><select id="fc_f" aria-label="Filter">${[["all","All modules"],["new","What's new "+S.edId]].concat(S.E.meta.modules.map(m=>[m.id,m.title])).map(([v,l])=>`<option value="${v}" ${v===filter?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
-    <div class="flash" id="fc_card" tabindex="0" role="button" aria-label="Flip card"><div class="row sp"><span class="eyebrow">${esc(modOf(c.m).title)} · Box ${b}</span>${c.tag?`<span class="pill new">NEW</span>`:""}</div>
-    <div class="q">${esc(c.q)}</div>${flipped?`<div class="a">${esc(c.a)}</div><span class="ref">${esc(c.ref)}</span>`:`<span class="muted">Tap to reveal</span>`}</div>
-    <div class="row sp" style="margin-top:12px"><span class="muted">${i+1} / ${order.length}</span><div class="row">${flipped?`<button class="btn ghost" data-a="again">Again (Box 1)</button><button class="btn" data-a="good">Got it (Box ${Math.min(5,b+1)})</button>`:`<button class="btn" data-a="flip">Show answer</button>`}</div></div>`;
-    $("#fc_f").onchange=e=>{ location.hash="study-flash-"+e.target.value; };
-  };
-  el.onclick=e=>{ const a=e.target.closest("[data-a]"); if(e.target.closest("#fc_card")&&!flipped){ flipped=true; draw(); return; } if(!a) return; const c=order[i];
-    if(a.dataset.a==="flip"){ flipped=true; } else { box[c.id] = a.dataset.a==="good"?Math.min(5,(box[c.id]||1)+1):1; store.set("leitner_"+S.edId,box); i=(i+1)%order.length; flipped=false; } draw(); };
-  el.onkeydown=e=>{ if((e.key===" "||e.key==="Enter")&&e.target.id==="fc_card"){ e.preventDefault(); flipped=true; draw(); } };
-  draw();
-}
-V.quiz = filter => shell(`<div class="crumbs"><a href="#study">Study</a>›<span>Quiz</span></div><div id="qz"></div>`);
-function runQuiz(filter){
-  const el=$("#qz"); const all=pool(filter,L().mcqs);
-  if(!all.length){ el.innerHTML=`<h1>Quiz</h1><p>No questions for this filter yet.</p><a class="btn ghost" href="#study-quiz-all">All questions</a>`; return; }
-  const set=all.slice().sort(()=>Math.random()-.5).slice(0,10); let i=0, right=0, ans=null;
-  const title = filter==="all"?"All modules":filter==="new"?"What's new "+S.edId:modOf(filter).title;
+  const el=$("#fc"), cards=pool(filter,L().flashcards);
+  if(!cards.length){ el.innerHTML=`<h1>Flashcards</h1><p class="muted">No cards in “${esc(filterLabel(filter))}” yet.</p><a class="btn ghost" href="#study-flash-all">All cards</a>`; return; }
+  const dueOld=shuffle(cards.filter(c=>SRS.isDue(c.id)&&!SRS.isNew(c.id))), fresh=shuffle(cards.filter(c=>SRS.isNew(c.id)));
+  let queue=dueOld.concat(fresh.slice(0,Math.max(0,20-dueOld.length))), cram=false;
+  if(!queue.length){ cram=true; queue=shuffle(cards).slice(0,20); }
+  const total=queue.length; let flipped=false, done=0, tally=[0,0,0,0];
+  const head=()=>`<div class="row sp" style="margin-bottom:10px"><h1>Flashcards</h1><select id="fc_f" aria-label="Deck">${filterOpts(filter,[["due","Due today"],["star","Starred"]])}</select></div>`;
   const draw=()=>{
-    if(i>=set.length){ const pct=Math.round(100*right/set.length);
-      const log=store.get("quizlog_"+S.edId,{right:0,total:0}); log.right+=right; log.total+=set.length; store.set("quizlog_"+S.edId,log);
-      if(filter!=="all"&&filter!=="new"){ const qm=store.get("quizmod_"+S.edId,{}); qm[filter]=Math.max(qm[filter]||0,pct); store.set("quizmod_"+S.edId,qm); }
-      el.innerHTML=`<h1>Quiz complete</h1><div class="result ${pct>=80?"good":pct>=60?"warn":"bad"}" style="margin-top:12px"><div class="big num">${right} / ${set.length} · ${pct}%</div><p>${esc(title)}</p></div><div class="row" style="margin-top:12px"><button class="btn" data-a="again">New round</button><a class="btn ghost" href="#study">Back to Study</a></div>`; return; }
-    const q=set[i];
-    el.innerHTML=`<div class="row sp"><h1>Quiz</h1><span class="pill">${esc(title)}</span></div><div class="bar" style="margin:10px 0 16px"><i style="width:${100*i/set.length}%"></i></div>
-    <div class="card"><div class="row sp"><span class="eyebrow">Question ${i+1} of ${set.length}</span>${q.tag?`<span class="pill new">NEW</span>`:""}</div><p style="font-size:1.08rem;font-weight:600;margin:8px 0">${esc(q.q)}</p>
-    ${q.o.map((o,k)=>`<button class="opt ${ans!==null?(k===q.a?"right":k===ans?"wrong":""):""}" data-k="${k}" ${ans!==null?"disabled":""}>${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join("")}
-    ${ans!==null?`<div class="callout ${ans===q.a?"good":"bad"}"><b>${ans===q.a?"Correct.":"Not quite."}</b> ${esc(q.e)}<br><span class="ref">${esc(q.ref)}</span></div><button class="btn" data-a="next">${i+1<set.length?"Next question":"See score"}</button>`:""}</div>`;
+    if(!queue.length){ studyDay();
+      el.innerHTML=head()+`<div class="result good"><div class="big">Session complete</div><p>${done} card${done===1?"":"s"} reviewed · Again ${tally[0]} · Hard ${tally[1]} · Good ${tally[2]} · Easy ${tally[3]}</p></div>
+      <div class="row" style="margin-top:12px"><button class="btn" data-a="fcmore">Study more (practice mode)</button><a class="btn ghost" href="#study-quiz-${esc(filter)}">Quiz on this deck</a><a class="btn ghost" href="#study">Back to Study</a></div>`;
+      bind(); return; }
+    const c=queue[0], m=modOf(c.m)||{title:c.m,color:"blue"}, st=STAR.has(c.id), isNew=SRS.isNew(c.id);
+    el.innerHTML=head()+`<div class="bar" style="margin:4px 0 12px"><i style="width:${100*done/(done+queue.length)}%"></i></div>
+    <div class="row sp" style="margin-bottom:8px;font-size:.88rem"><span class="muted">${cram?"Practice (nothing due)":`${queue.length} left`} · ${isNew?`<span class="pill new">NEW CARD</span>`:"review"}</span><button class="star-btn ${st?"on":""}" data-a="star" aria-pressed="${st}" title="Star this card (S)">${st?"★":"☆"} Star</button></div>
+    <div class="flip ${flipped?"is-flipped":""}" id="fc_card" tabindex="0" role="button" aria-label="${flipped?"Answer shown":"Show answer"}" style="--mc:var(--c-${m.color})">
+      <div class="flip-in">
+        <div class="face front"><span class="eyebrow">${esc(m.title)}${c.tag?` · <span class="pill new">NEW ${esc(S.edId)}</span>`:""}</span><div class="q">${esc(c.q)}</div><span class="muted hint">Tap or press Space to reveal</span></div>
+        <div class="face back"><span class="eyebrow">Answer</span><div class="q sm">${esc(c.q)}</div><div class="a">${esc(c.a)}</div><span class="ref">GINA ${esc(S.edId)} · ${esc(c.ref)}</span></div>
+      </div></div>
+    <div class="grade ${flipped?"":"hide"}" aria-hidden="${!flipped}">${["Again","Hard","Good","Easy"].map((l,g)=>`<button class="g g${g}" data-g="${g}" ${flipped?"":"tabindex=\"-1\""}><b>${l}</b><small>${cram?"":g===0?"soon":ivl(SRS.preview(c.id,g))}</small><kbd>${g+1}</kbd></button>`).join("")}</div>
+    ${flipped?"":`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="flip">Show answer</button></div>`}
+    <p class="muted kbd-hint">Keys: Space flip · 1 Again · 2 Hard · 3 Good · 4 Easy · S star</p>`;
+    bind();
   };
-  el.onclick=e=>{ const o=e.target.closest("[data-k]"), a=e.target.closest("[data-a]");
-    if(o&&ans===null){ ans=+o.dataset.k; if(ans===set[i].a) right++; draw(); }
-    else if(a&&a.dataset.a==="next"){ i++; ans=null; draw(); }
-    else if(a&&a.dataset.a==="again"){ runQuiz(filter); } };
+  const rate=g=>{ const c=queue.shift(); if(!cram) SRS.rate(c.id,g); tally[g]++; done++; if(g===0) queue.splice(Math.min(queue.length,3),0,c); flipped=false; draw(); };
+  const bind=()=>{ const s=$("#fc_f"); if(s) s.onchange=e=>{ location.hash="study-flash-"+e.target.value; }; };
+  el.onclick=e=>{ const g=e.target.closest("[data-g]"), a=e.target.closest("[data-a]");
+    if(g&&flipped){ rate(+g.dataset.g); return; }
+    if(a&&a.dataset.a==="star"){ STAR.toggle(queue[0].id); draw(); return; }
+    if(a&&a.dataset.a==="fcmore"){ cram=true; queue=shuffle(cards).slice(0,20); draw(); return; }
+    if((a&&a.dataset.a==="flip")||(e.target.closest("#fc_card")&&!flipped)){ flipped=true; draw(); const b=$(".grade .g2"); if(b) b.focus({preventScroll:true}); } };
+  const key=e=>{ if(!document.body.contains(el)){ document.removeEventListener("keydown",key); return; } if(/input|select|textarea/i.test(e.target.tagName)) return;
+    if(e.key===" "||e.key==="Enter"){ if(!flipped&&queue.length){ e.preventDefault(); flipped=true; draw(); } }
+    else if(/^[1-4]$/.test(e.key)&&flipped){ rate(+e.key-1); }
+    else if((e.key==="s"||e.key==="S")&&queue.length){ STAR.toggle(queue[0].id); draw(); } };
+  document.addEventListener("keydown",key);
   draw();
 }
-V.cases = () => shell(`<div class="crumbs"><a href="#study">Study</a>›<span>Cases</span></div><h1>Clinical cases</h1><div class="grid g3" style="margin-top:14px">${L().cases.map(c=>`<a class="qt" href="#study-case-${c.id}"><b>${esc(c.title)}</b><span>${esc(c.tag)} · ${c.steps.length} steps</span></a>`).join("")}</div>`);
-V.casePage = id => shell(`<div class="crumbs"><a href="#study">Study</a>›<a href="#study-cases">Cases</a></div><div id="cs"></div>`);
+
+/* ---------- Quiz (practice + exam) ---------- */
+V.quiz = () => shell(`<div class="crumbs"><a href="#study">Study</a>›<span>Quiz</span></div><div id="qz"></div>`);
+function quizSetup(filter, exam){
+  const el=$("#qz"); const n=k=>pool(k,L().mcqs).length;
+  const avail=n(filter);
+  el.innerHTML=`<span class="eyebrow">${exam?"Exam mode":"Practice"}</span><h1>${exam?"Timed mock exam":"Quiz"}</h1>
+  <div class="card stack" style="margin-top:12px;max-width:640px">
+    <div class="field"><label for="qz_f">Questions from</label><select id="qz_f">${filterOpts(filter,[["unseen",`Not yet answered (${n("unseen")})`],["missed",`Missed last time (${n("missed")})`],["star",`Starred (${n("star")})`]])}</select></div>
+    <div class="field"><label>Mode</label><div class="seg" id="qz_m"><button type="button" data-mode="practice" class="${exam?"":"on"}">Practice · instant feedback</button><button type="button" data-mode="exam" class="${exam?"on":""}">Exam · timed, review at end</button></div></div>
+    <div class="field"><label>Number of questions</label><div class="seg" id="qz_n">${[10,20,40].map(k=>`<button type="button" data-n="${k}" class="${k===(exam?40:10)?"on":""}">${k}</button>`).join("")}<button type="button" data-n="999">All</button></div></div>
+    <p class="muted" id="qz_av" style="font-size:.88rem">${avail} question${avail===1?"":"s"} available. Answer options are shuffled each time.</p>
+    <div class="row"><button class="btn" data-a="qzstart">Start</button><a class="btn ghost" href="#study">Back</a></div></div>`;
+  const segs=id=>$$(`#${id} button`).forEach(b=>b.onclick=()=>{ $$(`#${id} button`).forEach(x=>x.classList.toggle("on",x===b)); });
+  segs("qz_m"); segs("qz_n");
+  $("#qz_f").onchange=e=>{ const k=n(e.target.value); $("#qz_av").textContent=`${k} question${k===1?"":"s"} available. Answer options are shuffled each time.`; };
+  el.onclick=e=>{ const a=e.target.closest("[data-a=qzstart]"); if(!a) return;
+    const f=$("#qz_f").value, mode=$("#qz_m .on").dataset.mode, cnt=+$("#qz_n .on").dataset.n;
+    runQuizSession(f, mode==="exam", cnt); };
+}
+function runQuizSession(filter, exam, count){
+  const el=$("#qz"), all=pool(filter,L().mcqs);
+  if(!all.length){ el.innerHTML=`<h1>Quiz</h1><p class="muted">No questions in “${esc(filterLabel(filter))}”.</p><button class="btn ghost" data-a="qzback">Choose again</button>`; el.onclick=e=>{ if(e.target.closest("[data-a=qzback]")) quizSetup("all",exam); }; return; }
+  const set=shuffle(all).slice(0,Math.min(count,all.length)).map(q=>{ const order=shuffle(q.o.map((_,k)=>k)); return {q, order, ans:null}; });
+  let i=0, t0=Date.now(), limit=exam?Math.round(set.length*90):0, timer=null;
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  const finish=()=>{ clearInterval(timer); studyDay();
+    const right=set.filter(x=>x.ans===x.q.a).length, pct=Math.round(100*right/set.length);
+    set.forEach(x=>{ if(x.ans!==null) QSTAT.log(x.q.id, x.ans===x.q.a); });
+    const h=store.get(SK("qhist"),[]); h.push({date:today(),mode:exam?"exam":"practice",filter,right,total:set.length}); store.set(SK("qhist"),h.slice(-50));
+    const byM={}; set.forEach(x=>{ const k=x.q.m; byM[k]=byM[k]||[0,0]; byM[k][1]++; if(x.ans===x.q.a) byM[k][0]++; });
+    const wrong=set.filter(x=>x.ans!==x.q.a);
+    el.innerHTML=`<h1>${exam?"Exam":"Quiz"} complete</h1>
+    <div class="result ${pct>=80?"good":pct>=60?"warn":"bad"}" style="margin-top:12px"><div class="big num">${right} / ${set.length} · ${pct}%</div><p>${esc(filterLabel(filter))}${exam?` · time ${fmt(Math.round((Date.now()-t0)/1000))}`:""} · ${pct>=80?"Excellent":pct>=60?"Good — review the explanations below":"Keep going — read the modules below, then retry the missed questions"}</p></div>
+    <div class="card" style="margin-top:12px"><h3>Score by module</h3><div class="stack" style="gap:6px;margin-top:8px">${Object.entries(byM).map(([k,v])=>{const p=Math.round(100*v[0]/v[1]);return `<div class="row sp" style="font-size:.92rem"><a href="#m-${k}">${esc((modOf(k)||{title:k}).title)}</a><span class="num"><b>${v[0]}/${v[1]}</b> <span class="pill ${p>=80?"good":p>=60?"warn":"bad"}">${p}%</span></span></div>`;}).join("")}</div></div>
+    ${wrong.length?`<div class="section-h"><h2>Review (${wrong.length})</h2></div><div class="stack">${wrong.map(x=>`<div class="card"><p style="font-weight:600">${esc(x.q.q)}</p>${x.ans!==null?`<p class="wrong-a">Your answer: ${esc(x.q.o[x.ans])}</p>`:`<p class="wrong-a">Not answered</p>`}<p class="right-a">Correct: ${esc(x.q.o[x.q.a])}</p><p style="font-size:.94rem">${esc(x.q.e)}</p><div class="row sp"><span class="ref">GINA ${esc(S.edId)} · ${esc(x.q.ref)}</span><button class="star-btn ${STAR.has(x.q.id)?"on":""}" data-star="${esc(x.q.id)}">${STAR.has(x.q.id)?"★":"☆"} Star</button></div></div>`).join("")}</div>`:""}
+    <div class="row" style="margin-top:14px"><button class="btn" data-a="qzagain">New round</button>${wrong.length?`<a class="btn ghost" href="#study-quiz-missed">Retry missed</a>`:""}<a class="btn ghost" href="#study">Back to Study</a></div>`;
+    el.onclick=e=>{ const s=e.target.closest("[data-star]"); if(s){ const on=STAR.toggle(s.dataset.star); s.classList.toggle("on",on); s.textContent=(on?"★":"☆")+" Star"; return; }
+      if(e.target.closest("[data-a=qzagain]")) quizSetup(filter, exam); };
+  };
+  const draw=()=>{
+    if(i>=set.length){ finish(); return; }
+    const x=set[i], q=x.q, shown=!exam&&x.ans!==null, left=exam?Math.max(0,limit-Math.round((Date.now()-t0)/1000)):0;
+    el.innerHTML=`<div class="row sp"><h1>${exam?"Exam":"Quiz"}</h1><span class="row" style="gap:8px">${exam?`<span class="pill" id="qz_t">⏱ ${fmt(left)}</span>`:""}<span class="pill">${esc(filterLabel(filter))}</span></span></div>
+    <div class="bar" style="margin:10px 0 16px"><i style="width:${100*i/set.length}%"></i></div>
+    <div class="card qcard"><div class="row sp"><span class="eyebrow">Question ${i+1} of ${set.length} · ${esc((modOf(q.m)||{title:q.m}).title)}</span><span class="row" style="gap:6px">${q.tag?`<span class="pill new">NEW</span>`:""}<button class="star-btn ${STAR.has(q.id)?"on":""}" data-a="star">${STAR.has(q.id)?"★":"☆"}</button></span></div>
+    <p class="qtext">${esc(q.q)}</p>
+    ${x.order.map((k,pos)=>{ const cls=shown?(k===q.a?"right":k===x.ans?"wrong":"dim"):(exam&&x.ans===k?"picked":""); return `<button class="opt ${cls}" data-k="${k}" ${shown?"disabled":""}><span class="ol">${String.fromCharCode(65+pos)}</span><span>${esc(q.o[k])}</span></button>`; }).join("")}
+    ${shown?`<div class="callout ${x.ans===q.a?"good":"bad"}"><b>${x.ans===q.a?"Correct.":"Not quite."}</b> ${esc(q.e)}<br><span class="ref">GINA ${esc(S.edId)} · ${esc(q.ref)}</span></div>`:""}
+    <div class="row sp" style="margin-top:10px">${i>0&&exam?`<button class="btn ghost" data-a="prev">‹ Previous</button>`:"<span></span>"}
+      ${shown||exam?`<button class="btn" data-a="next" ${exam&&x.ans===null?"":""}>${i+1<set.length?(exam&&x.ans===null?"Skip ›":"Next ›"):(exam?"Finish exam":"See score")}</button>`:""}</div></div>
+    <p class="muted kbd-hint">Keys: A–${String.fromCharCode(64+q.o.length)} answer · Enter next</p>`;
+  };
+  if(exam){ timer=setInterval(()=>{ if(!document.body.contains(el)){ clearInterval(timer); return; } const left=limit-Math.round((Date.now()-t0)/1000); const t=$("#qz_t"); if(t) t.textContent="⏱ "+fmt(Math.max(0,left)); if(left<=0){ toast("Time is up"); i=set.length; draw(); } },1000); }
+  const answer=k=>{ const x=set[i]; if(!exam&&x.ans!==null) return; x.ans=k; draw(); };
+  el.onclick=e=>{ const o=e.target.closest("[data-k]"), a=e.target.closest("[data-a]");
+    if(o){ answer(+o.dataset.k); return; }
+    if(!a) return;
+    if(a.dataset.a==="next"){ i++; draw(); }
+    else if(a.dataset.a==="prev"){ i=Math.max(0,i-1); draw(); }
+    else if(a.dataset.a==="star"){ STAR.toggle(set[i].q.id); draw(); } };
+  const key=e=>{ if(!document.body.contains(el)||i>=set.length){ document.removeEventListener("keydown",key); return; } if(/input|select|textarea/i.test(e.target.tagName)) return;
+    const x=set[i], k=e.key.toUpperCase().charCodeAt(0)-65;
+    if(e.key.length===1&&k>=0&&k<x.order.length){ answer(x.order[k]); }
+    else if(e.key==="Enter"&&(exam||x.ans!==null)){ e.preventDefault(); i++; draw(); } };
+  document.addEventListener("keydown",key);
+  draw();
+}
+function runQuiz(arg){ if(arg==="exam") quizSetup("all",true); else quizSetup(arg||"all",false); }
+
+/* ---------- Cases ---------- */
+V.cases = () => { const done=store.get(SK("casesdone"),{});
+  return shell(`<div class="crumbs"><a href="#study">Study</a>›<span>Cases</span></div><h1>Clinical cases</h1><p class="muted">Work through each case step by step. Every decision is explained with its GINA source.</p>
+  <div class="grid g3" style="margin-top:14px">${L().cases.map(c=>`<a class="qt" href="#study-case-${c.id}"><span class="eyebrow">${esc(c.tag)}</span><b>${esc(c.title)}</b><span>${c.steps.length} steps${done[c.id]!=null?` · best ${done[c.id]}/${c.steps.length} ✓`:""}</span></a>`).join("")}</div>`); };
+V.casePage = () => shell(`<div class="crumbs"><a href="#study">Study</a>›<a href="#study-cases">Cases</a></div><div id="cs"></div>`);
 function runCase(id){
   const c=L().cases.find(x=>x.id===id), el=$("#cs"); if(!c){ el.innerHTML="<p>Case not found.</p>"; return; }
-  let i=0, ans=null, hist=[];
+  let i=0, ans=null, score=0; const hist=[]; const orders=c.steps.map(s=>shuffle(s.o.map((_,k)=>k)));
   const draw=()=>{
-    el.innerHTML=`<h1>${esc(c.title)}</h1><p class="muted">${esc(c.tag)}</p>
-    <div class="stack" style="margin-top:12px">${hist.map(h=>`<div class="card" style="opacity:.8"><p>${esc(h.text)}</p><p><b>${esc(h.o[h.a])}</b> — ${esc(h.e)}</p></div>`).join("")}
-    ${i<c.steps.length?(()=>{const s=c.steps[i];return `<div class="card"><span class="eyebrow">Step ${i+1} of ${c.steps.length}</span><p style="font-weight:600;font-size:1.05rem">${esc(s.text)}</p>
-      ${s.o.map((o,k)=>`<button class="opt ${ans!==null?(k===s.a?"right":k===ans?"wrong":""):""}" data-k="${k}" ${ans!==null?"disabled":""}>${esc(o)}</button>`).join("")}
-      ${ans!==null?`<div class="callout ${ans===s.a?"good":"bad"}">${esc(s.e)}</div><button class="btn" data-a="next">Continue</button>`:""}</div>`;})()
-    :`<div class="result good"><div class="big">Case complete</div></div><div class="row"><a class="btn ghost" href="#study-cases">More cases</a></div>`}</div>`;
+    el.innerHTML=`<span class="eyebrow">${esc(c.tag)}</span><h1>${esc(c.title)}</h1><div class="bar" style="margin:10px 0 14px"><i style="width:${100*i/c.steps.length}%"></i></div>
+    <div class="stack case-flow">${hist.map((h,k)=>`<div class="card past"><span class="eyebrow">Step ${k+1}</span><p>${esc(h.s.text)}</p><p class="${h.ok?"right-a":"wrong-a"}"><b>${esc(h.s.o[h.s.a])}</b></p><p class="muted" style="font-size:.9rem">${esc(h.s.e)}</p></div>`).join("")}
+    ${i<c.steps.length?(()=>{const s=c.steps[i];return `<div class="card"><span class="eyebrow">Step ${i+1} of ${c.steps.length}</span><p class="qtext">${esc(s.text)}</p>
+      ${orders[i].map((k,pos)=>`<button class="opt ${ans!==null?(k===s.a?"right":k===ans?"wrong":"dim"):""}" data-k="${k}" ${ans!==null?"disabled":""}><span class="ol">${String.fromCharCode(65+pos)}</span><span>${esc(s.o[k])}</span></button>`).join("")}
+      ${ans!==null?`<div class="callout ${ans===s.a?"good":"bad"}"><b>${ans===s.a?"Correct.":"Better choice: "+esc(s.o[s.a])+"."}</b> ${esc(s.e)}</div><button class="btn" data-a="next">${i+1<c.steps.length?"Continue":"Finish case"}</button>`:""}</div>`;})()
+    :`<div class="result ${score===c.steps.length?"good":"warn"}"><div class="big">Case complete · ${score}/${c.steps.length}</div></div><div class="row" style="margin-top:10px"><button class="btn ghost" data-a="redo">Try again</button><a class="btn" href="#study-cases">More cases</a></div>`}</div>`;
   };
-  el.onclick=e=>{ const o=e.target.closest("[data-k]"), a=e.target.closest("[data-a]"); if(o&&ans===null){ ans=+o.dataset.k; draw(); } else if(a){ hist.push(c.steps[i]); i++; ans=null; draw(); } };
+  el.onclick=e=>{ const o=e.target.closest("[data-k]"), a=e.target.closest("[data-a]");
+    if(o&&ans===null){ ans=+o.dataset.k; if(ans===c.steps[i].a) score++; draw(); }
+    else if(a&&a.dataset.a==="next"){ hist.push({s:c.steps[i],ok:ans===c.steps[i].a}); i++; ans=null;
+      if(i>=c.steps.length){ const d=store.get(SK("casesdone"),{}); d[c.id]=Math.max(d[c.id]||0,score); store.set(SK("casesdone"),d); studyDay(); } draw(); }
+    else if(a&&a.dataset.a==="redo") runCase(id); };
   draw();
 }
+/* topic self-test block */
+function topicSelfTest(t){
+  const cards=L().flashcards.filter(c=>c.m===t.module), qs=L().mcqs.filter(q=>q.m===t.module);
+  if(!cards.length&&!qs.length) return "";
+  const c=shuffle(cards)[0];
+  return `<div class="selftest noprint"><div><span class="eyebrow">Test yourself</span>${c?`<details><summary>${esc(c.q)}</summary><p>${esc(c.a)} <span class="ref">${esc(c.ref)}</span></p></details>`:""}</div>
+  <div class="row">${cards.length?`<a class="btn ghost sm" href="#study-flash-${t.module}">${cards.length} cards</a>`:""}${qs.length?`<a class="btn sm" href="#study-quiz-${t.module}">${qs.length} questions</a>`:""}</div></div>`;
+}
+
+/* =====================================================================
+   EDITION PACKS: load a new GINA edition inside the app (no rebuild),
+   automatic app/guideline update checks, install as an app
+===================================================================== */
+const APP_VERSION = "4.0.0", APP_BUILD = "202612021707";
+const PACK_PARTS = ["meta","topics","data","learning","whatsnew"];
+const EDB = {
+  open(){ return new Promise((res,rej)=>{ if(!window.indexedDB) return rej(new Error("This browser cannot store edition packs"));
+    const r=indexedDB.open("gina-editions",1); r.onupgradeneeded=()=>r.result.createObjectStore("packs",{keyPath:"id"}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  async tx(mode, fn){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction("packs",mode), s=t.objectStore("packs"), out=fn(s); t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out); t.onerror=()=>rej(t.error); }); },
+  all(){ return this.tx("readonly", s=>s.getAll()); },
+  put(p){ return this.tx("readwrite", s=>s.put(p)); },
+  del(id){ return this.tx("readwrite", s=>s.delete(id)); }
+};
+/* Validate a pack. Missing data tables are carried over from the installed edition so every tool keeps working. */
+function validatePack(obj){
+  const errs=[], warns=[];
+  if(!obj||typeof obj!=="object") return {errs:["The file is not a JSON object."],warns};
+  if(obj.format!=="gina-edition-pack") errs.push("Missing \"format\": \"gina-edition-pack\".");
+  const ed=obj.edition||{}, P=obj.parts||{};
+  if(!/^\d{4}[a-z0-9.-]*$/i.test(ed.id||"")) errs.push("edition.id must start with the year, e.g. \"2027\".");
+  if(!ed.label) errs.push("edition.label is missing (e.g. \"GINA 2027\").");
+  PACK_PARTS.forEach(p=>{ if(!P[p]) errs.push(`parts.${p} is missing.`); });
+  if(P.meta&&!Array.isArray(P.meta.modules)) errs.push("parts.meta.modules must be a list.");
+  if(P.topics){ if(!Array.isArray(P.topics)) errs.push("parts.topics must be a list."); else P.topics.forEach((t,i)=>{ if(!t.id||!t.module||!t.title||!t.summary) errs.push(`Topic ${i+1} needs id, module, title and summary.`); }); }
+  if(P.learning){ ["flashcards","mcqs","cases"].forEach(k=>{ if(!Array.isArray(P.learning[k])) errs.push(`parts.learning.${k} must be a list.`); });
+    (P.learning.mcqs||[]).forEach(q=>{ if(!Array.isArray(q.o)||typeof q.a!=="number"||q.a>=q.o.length) errs.push(`Question ${q.id||"?"} has an invalid answer index.`); }); }
+  if(P.whatsnew&&!Array.isArray(P.whatsnew.items)) errs.push("parts.whatsnew.items must be a list.");
+  const cur=S.E&&S.E.data||{};
+  const missing=Object.keys(cur).filter(k=>!(P.data||{})[k]);
+  if(missing.length) warns.push(`${missing.length} data table${missing.length===1?"":"s"} not in the pack will be carried over from ${S.edId}: ${missing.join(", ")}.`);
+  if(P.meta&&Array.isArray(P.meta.modules)&&P.topics){ const ids=new Set(P.meta.modules.map(m=>m.id)); const orphan=(P.topics||[]).filter(t=>!ids.has(t.module)); if(orphan.length) warns.push(`${orphan.length} topic(s) refer to modules not listed in meta.modules.`); }
+  if(CFG.editions.some(e=>e.id===ed.id&&!e.local)) warns.push(`Edition ${ed.id} is already built into the app; the built-in copy will be used.`);
+  return {errs,warns};
+}
+function registerPack(p){
+  if(CFG.editions.some(e=>e.id===p.id&&!e.local)) return false;
+  const base=window.GINA.editions[CFG.editions.find(e=>!e.local).id]||{};
+  const parts=JSON.parse(JSON.stringify(p.parts));
+  parts.data=Object.assign({}, base.data||{}, parts.data||{});
+  window.GINA.editions[p.id]=parts;
+  const i=CFG.editions.findIndex(e=>e.id===p.id); const info={id:p.id,label:p.label,released:p.released||"",source:p.source||p.label,folder:"(loaded in this browser)",files:[],local:true};
+  if(i>=0) CFG.editions[i]=info; else CFG.editions.push(info);
+  return true;
+}
+async function loadLocalPacks(){
+  try{ const packs=await EDB.all(); packs.forEach(registerPack); }catch(e){}
+  const want=store.get("activeEd",null);
+  if(want&&CFG.editions.some(e=>e.id===want)){ CFG.activeEdition=want; S.edId=want; }
+}
+function packFromCurrent(){
+  const E=window.GINA.editions[S.edId], parts={};
+  ["meta","topics","data","learning","whatsnew","consultant","studybank"].forEach(k=>{ if(E[k]) parts[k]=E[k]; });
+  const raw=JSON.parse(JSON.stringify(parts)); delete raw.meta._merged;
+  return {format:"gina-edition-pack",version:1,edition:{id:S.edId,label:edInfo(S.edId).label,released:edInfo(S.edId).released,source:edInfo(S.edId).source},
+    instructions:"To make a new edition: change edition.id/label/released/source, update parts from the new GINA report (see content/SCHEMA.md), then load the file in Update Centre → Load a new edition.",
+    parts:raw};
+}
+function downloadText(name, text, type){ const b=new Blob([text],{type:type||"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
+
+function editionPanel(){
+  const locals=CFG.editions.filter(e=>e.local), vi=store.get("vinfo",null);
+  const g=vi&&vi.latest, act=edInfo(CFG.activeEdition), newer=g&&+g.year>parseInt(act.id,10);
+  return `<div class="card stack" id="edPanel"><div class="row sp"><h3>New GINA edition</h3>${newer?`<span class="pill warn">${esc(g.title)} available</span>`:`<span class="pill good">Up to date</span>`}</div>
+  <p style="font-size:.95rem">${newer?`<b>${esc(g.title)}</b> has been published. The app still teaches ${esc(act.label)} until the new edition is loaded.`:`The app follows <b>${esc(act.label)}</b>. It checks ginasthma.org for a new report every week and shows a banner here when one appears.`}</p>
+  <ol class="steps-list">
+    <li><b>Automatic (recommended):</b> give the new GINA PDF to Claude and ask: “Update the GINA app to this edition”. It adds a new edition folder; after you approve, the website updates itself and every phone gets an <i>Update now</i> banner.</li>
+    <li><b>Immediately, on this device:</b> load an edition pack file (.json). The pack opens at once, the current edition stays as an archive, and you can switch back any time.</li></ol>
+  <div class="row"><label class="btn" for="packFile" style="cursor:pointer">Load a new edition file…</label><input type="file" id="packFile" accept=".json,application/json" hidden>
+    <button class="btn ghost" data-a="packtpl">Download pack template (${esc(S.edId)})</button><button class="btn ghost" data-a="checkupd">Check for updates now</button>${newer&&g.url?`<a class="btn ghost" href="${esc(g.url)}" target="_blank" rel="noopener">Open GINA website</a>`:""}</div>
+  <div id="packMsg"></div>
+  ${locals.length?`<div><div class="eyebrow">Editions loaded in this browser</div>${locals.map(e=>`<div class="row sp" style="margin-top:6px"><span><b>${esc(e.label)}</b> <span class="muted">${esc(e.released)}</span></span><span class="row">${CFG.activeEdition===e.id?`<span class="pill good">Active</span><button class="btn ghost sm" data-a="packbuiltin">Use built-in ${esc(CFG.editions.find(x=>!x.local).id)}</button>`:`<button class="btn sm" data-pack-active="${esc(e.id)}">Make active</button>`}<button class="btn ghost sm" data-pack-del="${esc(e.id)}">Remove</button></span></div>`).join("")}</div>`:""}
+  <p class="muted" style="font-size:.84rem">App ${APP_VERSION} · build <span class="mono">${esc(APP_BUILD)}</span>${vi?` · last checked ${esc(vi.at)}`:""}. Patients and study progress are never removed by an update.</p></div>`;
+}
+async function importPack(file){
+  const msg=$("#packMsg"); let obj;
+  try{ obj=JSON.parse(await file.text()); }catch(e){ msg.innerHTML=`<div class="callout bad">This is not a valid JSON file.</div>`; return; }
+  const {errs,warns}=validatePack(obj);
+  if(errs.length){ msg.innerHTML=`<div class="callout bad"><b>The pack could not be loaded.</b><ul>${errs.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`; return; }
+  const p={id:obj.edition.id,label:obj.edition.label,released:obj.edition.released,source:obj.edition.source,parts:obj.parts,loadedAt:new Date().toISOString()};
+  try{ await EDB.put(p); }catch(e){ msg.innerHTML=`<div class="callout bad">Could not save the pack: ${esc(e.message)}</div>`; return; }
+  registerPack(p);
+  const L_=obj.parts.learning;
+  msg.innerHTML=`<div class="callout good"><b>${esc(p.label)} loaded.</b> ${obj.parts.topics.length} topics · ${L_.flashcards.length} flashcards · ${L_.mcqs.length} questions · ${L_.cases.length} cases.${warns.length?`<ul>${warns.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="row" style="margin-top:8px"><button class="btn sm" data-pack-active="${esc(p.id)}">Make ${esc(p.label)} active</button></div></div>`;
+}
+async function setActiveEdition(id){
+  store.set("activeEd", id); CFG.activeEdition=id;
+  await switchEdition(id); toast(edInfo(id).label+" is now the active edition");
+}
+
+/* ---------- automatic checks: new app build, new GINA report ---------- */
+const UPDATER = (() => {
+  async function check(manual){
+    if(!/^https?:$/.test(location.protocol)){ if(manual) toast("Update checks need the online app"); return; }
+    try{
+      const r=await fetch("/version.json?ts="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(r.status);
+      const v=await r.json(); store.set("vinfo",{at:new Date().toLocaleString(),build:v.build,latest:v.latestKnownGuideline||null});
+      const bar=$("#ubar"); let html="";
+      if(v.build&&APP_BUILD.indexOf("BUILD")<0&&v.build!==APP_BUILD) html+=`<div class="ub"><span>A new version of the app is ready${v.notes?": "+esc(v.notes):""}. Your patients and progress are kept.</span><button class="btn sm" data-a="reloadapp">Update now</button></div>`;
+      const g=v.latestKnownGuideline, act=parseInt(CFG.activeEdition,10);
+      if(g&&+g.year>act&&!store.get("dismiss_"+g.year,false)) html+=`<div class="ub warn"><span><b>${esc(g.title||"GINA "+g.year)}</b> is out. This app still follows GINA ${act}.</span><span class="row"><a class="btn sm" href="#updates">How to update</a><button class="btn ghost sm" data-a="dismissg" data-y="${esc(g.year)}">Later</button></span></div>`;
+      if(bar) bar.innerHTML=html;
+      if(manual){ toast(html?"Update available — see the banner":"You have the latest version"); if(location.hash==="#updates") render(); }
+    }catch(e){ if(manual) toast("Could not check for updates (offline?)"); }
+  }
+  function start(){ check(false); setInterval(()=>check(false),6*3600e3);
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&Date.now()-(store.get("vlast",0))>15*60e3){ store.set("vlast",Date.now()); check(false); } }); }
+  return {start,check};
+})();
+
+/* ---------- install as an app (Android, iPhone, desktop) ---------- */
+const INSTALL = (() => {
+  let deferred=null; const ua=navigator.userAgent||"";
+  const isIos=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), isSamsung=/SamsungBrowser/i.test(ua), isAndroid=/android/i.test(ua);
+  const installed=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  const steps=()=>isIos?["Open this page in Safari.","Tap Share (square with an arrow).","Choose “Add to Home Screen”, then “Add”."]
+    :isSamsung?["Tap the menu ≡ at the bottom.","Choose “Add page to” → “Home screen”."]
+    :isAndroid?["Tap the menu ⋮ at the top right of Chrome.","Choose “Install app” (or “Add to Home screen” → Install)."]
+    :["Chrome or Edge: click the install icon at the right of the address bar.","Or menu ⋮ → “Cast, save and share” → “Install page as app”."];
+  function refresh(){ const b=$("#installBtn"); if(b) b.hidden=installed()||(!deferred&&!isIos&&!isAndroid); }
+  function sheet(){ const bg=document.createElement("div"); bg.className="modal-bg";
+    bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="iT"><span class="eyebrow">Install app</span><h2 id="iT" style="margin:6px 0 8px">Add Asthma Mastery to this device</h2><ol class="steps-list">${steps().map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted" style="font-size:.88rem">It opens full screen with its own icon and works offline.</p><button class="btn" id="iOk" style="margin-top:8px">OK</button></div>`;
+    document.body.appendChild(bg); $("#iOk").onclick=()=>bg.remove(); bg.onclick=e=>{ if(e.target===bg) bg.remove(); }; }
+  async function install(){ if(deferred){ deferred.prompt(); await deferred.userChoice.catch(()=>{}); deferred=null; refresh(); } else sheet(); }
+  function start(){ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; refresh(); });
+    window.addEventListener("appinstalled",()=>{ deferred=null; refresh(); toast("Installed"); });
+    if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("/sw.js").catch(()=>{});
+    refresh(); }
+  return {start,install};
+})();
+
+document.addEventListener("click", async e=>{
+  const a=e.target.closest("[data-a]"), pa=e.target.closest("[data-pack-active]"), pd=e.target.closest("[data-pack-del]");
+  if(pa){ setActiveEdition(pa.dataset.packActive); return; }
+  if(pd){ const id=pd.dataset.packDel; await EDB.del(id).catch(()=>{}); const i=CFG.editions.findIndex(x=>x.id===id&&x.local); if(i>=0) CFG.editions.splice(i,1); delete window.GINA.editions[id];
+    if(store.get("activeEd")===id){ store.set("activeEd",null); CFG.activeEdition=CFG.editions.find(x=>!x.local).id; await switchEdition(CFG.activeEdition); } else render(); toast("Edition removed"); return; }
+  if(!a) return; const act=a.dataset.a;
+  if(act==="install") INSTALL.install();
+  else if(act==="checkupd") UPDATER.check(true);
+  else if(act==="reloadapp"){ try{ const g=await navigator.serviceWorker.getRegistration(); if(g) await g.update(); }catch(_){} location.reload(); }
+  else if(act==="dismissg"){ store.set("dismiss_"+a.dataset.y,true); a.closest(".ub").remove(); }
+  else if(act==="packtpl") downloadText(`gina-edition-pack-${S.edId}.json`, JSON.stringify(packFromCurrent(),null,1));
+  else if(act==="packbuiltin") setActiveEdition(CFG.editions.find(x=>!x.local).id);
+  else if(act==="resetstudy"){ if(a.dataset.sure){ ["srs","star","qstat","qhist","casesdone"].forEach(k=>store.set(SK(k),k==="qhist"?[]:{})); toast("Study progress reset"); render(); } else { a.dataset.sure="1"; a.textContent="Tap again to confirm reset"; a.classList.add("danger"); } }
+});
+document.addEventListener("change", e=>{ if(e.target.id==="packFile"&&e.target.files[0]) importPack(e.target.files[0]); });
 
 /* =====================================================================
    UPDATE CENTRE
@@ -1953,19 +2165,20 @@ V.updates = () => {
   return shell(`<h1>Update Centre</h1>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><div class="eyebrow">Active edition</div><h2 style="margin:4px 0">${esc(act.label)}</h2><p class="muted">${esc(act.source)} · released ${esc(act.released)}</p>
-    <p style="font-size:.9rem">Content lives in <span class="mono">${esc(act.folder)}/</span>. Pages refer to the printed page numbers of the report.</p></div>
+    <p style="font-size:.9rem">${act.local?"Loaded in this browser from an edition pack.":`Content lives in <span class="mono">${esc(act.folder)}/</span>.`} Pages refer to the printed page numbers of the report.</p></div>
     <div class="card"><div class="eyebrow">Editions available</div><div class="stack" style="gap:8px;margin-top:8px">${CFG.editions.map(e=>`<div class="row sp"><span><b>${esc(e.label)}</b> <span class="muted">${esc(e.released)}</span></span>${e.id===S.edId?`<span class="pill good">Viewing</span>`:`<button class="btn ghost sm" data-ed="${e.id}">${e.id===CFG.activeEdition?"Return to current":"View (archive)"}</button>`}</div>`).join("")}</div>
     <p class="muted" style="font-size:.86rem;margin-top:10px">Older editions open read-only. Patients and study progress are kept separately.</p></div>
   </div>
+  <div style="margin-top:14px">${editionPanel()}</div>
   <div class="section-h"><h2>What's new in ${esc(E.meta.edition)}</h2><span class="ref">${esc(wn.ref)}</span></div>
   <div class="stack">${Object.entries(byArea).map(([a,items])=>`<div class="card"><div class="eyebrow">${esc(a)}</div><ul class="kp" style="--mc:var(--accent)">${items.map(w=>`<li><b>${esc(w.title)}.</b> ${esc(w.text)} <a href="#m-${w.module}" style="font-size:.85rem">Open module</a></li>`).join("")}</ul></div>`).join("")}</div>
   <div class="row" style="margin-top:12px"><a class="btn" href="#study-quiz-new">Take the What's new quiz</a><a class="btn ghost" href="#study-flash-new">What's new flashcards</a></div>
   <div class="section-h"><h2>Automatic comparison</h2></div><div id="diffBox" class="card"></div>
-  <div class="section-h"><h2>How to add the next edition</h2></div>
-  <div class="card"><ol><li>Copy <span class="mono">content/gina-${esc(CFG.activeEdition)}/</span> to a new folder (e.g. <span class="mono">content/gina-2027/</span>) and change the edition id inside the five files.</li>
-  <li>Update the content from the new report, or give the new PDF and <span class="mono">content/SCHEMA.md</span> to Claude and ask it to regenerate the files.</li>
-  <li>In <span class="mono">content/config.js</span>, add the edition and set <span class="mono">activeEdition</span>.</li>
-  <li>This page will then list changed topics and tables, and the old edition stays available as an archive.</li></ol></div>`);
+  <div class="section-h"><h2>How a new edition is added</h2></div>
+  <div class="card"><ol class="steps-list"><li>Every Monday the app's GitHub checks ginasthma.org. When a new report appears, every copy of the app shows a banner and an issue is opened for review.</li>
+  <li>Give the new PDF to Claude: it creates <span class="mono">content/gina-YYYY/</span> (same files as <span class="mono">content/gina-${esc(CFG.editions.find(e=>!e.local).id)}/</span>, see <span class="mono">content/SCHEMA.md</span>) and adds it to <span class="mono">content/config.js</span>.</li>
+  <li>After you approve, Vercel publishes it and open copies show <i>Update now</i>. The previous edition stays available here as a read-only archive, with an automatic list of what changed.</li>
+  <li>Need it today? Load an edition pack file above: it works on this device at once, without waiting for the website update.</li></ol></div>`);
 };
 async function fillDiff(){
   const box=$("#diffBox"); if(!box) return;
@@ -1979,495 +2192,6 @@ async function fillDiff(){
     <div><b>Data tables changed (${d.data.length})</b><ul>${d.data.map(x=>`<li class="mono">${esc(x)}</li>`).join("")||"<li class='muted'>None</li>"}</ul></div></div>`;
   }catch(err){ box.innerHTML=`<p>Could not load the previous edition: ${esc(err.message)}</p>`; }
 }
-
-/* =====================================================================
-   v3: COPD-style patient chart, summary & care plan (EN/AR), dashboard,
-   emergency mode, settings, install (PWA) and automatic updates
-===================================================================== */
-const APP_VERSION = "3.0.0", APP_BUILD = "202612011745";
-const clinician = () => store.get("clinician", AUTHOR) || AUTHOR;
-const isoAdd = (d, days) => { const x = new Date((d||today())+"T00:00:00"); x.setDate(x.getDate()+days); return x.toISOString().slice(0,10); };
-const daysSince = d => d ? Math.round((new Date(today()+"T00:00:00") - new Date(d+"T00:00:00"))/864e5) : Infinity;
-const ageYears = dob => { if(!dob) return null; const b=new Date(dob+"T00:00:00"), n=new Date(); let a=n.getFullYear()-b.getFullYear(); if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate())) a--; return a; };
-const ageGroupLabel = g => g==="adult"?"Adult/adolescent 12+":g==="child"?"Child 6–11":"Child ≤5";
-const displayName = p => p.name ? p.name : p.code;
-function download(name, text, type){ try{ const b=new Blob([text],{type:type||"application/octet-stream"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); toast("Saved "+name); }catch(e){ toast("Could not save the file"); } }
-const csvCell = v => { const s=String(v??""); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
-function visitsCSV(ps){
-  const cols=["patient_id","patient","date","type","control","act","acq","exacerbations","ocs_courses","ed_visits","admissions","icu","maintenance_ocs_mg","fev1_pct","fev1_l","fvc_l","pef","eosinophils","feno","ige","step","technique","adherence","comorbidities","plan","next_review"];
-  const rows=[cols.join(",")];
-  ps.forEach(p=>sortV(p).forEach(v=>rows.push([p.code,displayName(p),v.date,v.type||"routine",P.level(v)[0],v.act,v.acq,v.exac,v.ocs,v.ed,v.adm,v.icu,v.maintOcs,v.fev1,v.fev1L,v.fvcL,v.pef,v.eos,v.feno,v.ige,v.step,v.tech,v.adh,(v.comorb||[]).join("; "),v.plan,v.next].map(csvCell).join(","))));
-  return rows.join("\n");
-}
-
-/* ---------------- patient store ---------------- */
-P.all = () => store.get("patients", []) || [];
-P.active = () => P.all().filter(p=>!p.archived);
-P.update = (id, fn) => { const ps=P.all(), p=ps.find(x=>x.id===id); if(p){ fn(p); P.save(ps); } return p; };
-
-/* ---------------- demo cohort (fictional) ---------------- */
-function demoCohort(){
-  const d = m => { const x=new Date(); x.setDate(x.getDate()-Math.round(m*30.4)); return x.toISOString().slice(0,10); };
-  const V_ = (m, o) => Object.assign({date:d(m), type:"routine", sc:[0,0,0,0], exac:0, ocs:0, ed:0, adm:0, icu:0, maintOcs:0, tech:"ok", adh:"good", comorb:[], plan:"", next:""}, o);
-  const base = (id, o) => Object.assign({id:"demo"+id, demo:true, track:"1", dxConfirmed:true, dxEvidence:"BDR", smoking:"never", ocsCourseMg:200, notes:"Fictional demo patient."}, o);
-  return [
-    base("01",{code:"DEMO-001", name:"Layla Hassan (demo)", sex:"F", dob:"1994-05-12", age:"adult", actionPlan:d(5), flu:d(2),
-      visits:[V_(9,{type:"initial",sc:[1,0,1,0],act:17,fev1:84,step:"2",plan:"As-needed budesonide-formoterol (AIR-only)",next:d(6)}),V_(5,{act:22,fev1:90,step:"2",plan:"Well controlled on AIR-only",next:d(-1)})]}),
-    base("02",{code:"DEMO-002", name:"Omar Khalid (demo)", sex:"M", dob:"1981-02-03", age:"adult", track:"2", smoking:"current",
-      visits:[V_(7,{type:"initial",sc:[1,1,1,0],act:15,fev1:71,step:"3",tech:"errors",adh:"partial",comorb:["Rhinitis","Smoking"],plan:"Low-dose ICS-LABA + SABA",next:d(4)}),V_(3.5,{sc:[1,1,1,1],act:13,exac:1,ocs:1,fev1:68,step:"3",tech:"errors",adh:"poor",comorb:["Rhinitis","Smoking"],plan:"Technique training; cessation advice",next:d(1)})]}),
-    base("03",{code:"DEMO-003", name:"Fatima Idris (demo)", sex:"F", dob:"1969-09-21", age:"adult", actionPlan:d(1), flu:d(1), smoking:"former",
-      visits:[V_(6,{type:"routine",sc:[1,1,0,1],act:16,fev1:63,step:"4",eos:420,feno:38,comorb:["Obesity","GERD"],plan:"Medium-dose MART",next:d(3)}),V_(1,{type:"postexac",sc:[1,1,1,1],act:12,exac:1,ocs:1,ed:1,adm:1,fev1:57,step:"4",eos:460,feno:44,comorb:["Obesity","GERD"],plan:"Admitted 2 days; prednisolone 40 mg 5 days",next:isoAdd(today(),7)})]}),
-    base("04",{code:"DEMO-004", name:"Yousef Al-Amin (demo)", sex:"M", dob:"1960-11-30", age:"adult", ocsCourseMg:250, biologic:{name:"Mepolizumab", start:d(7)}, actionPlan:d(3), flu:d(2), pneumo:true, smoking:"never",
-      visits:[V_(12,{type:"severe",sc:[1,1,1,1],act:11,acq:3.0,exac:2,ocs:2,ed:1,fev1:52,fev1L:1.62,fvcL:2.9,eos:690,feno:41,ige:180,step:"5",maintOcs:7.5,comorb:["Nasal polyps","Sinusitis"],plan:"Severe eosinophilic asthma; start anti-IL-5",next:d(9)}),
-              V_(7,{type:"biologic",sc:[1,0,1,1],act:15,acq:2.2,exac:1,ocs:1,fev1:58,eos:620,feno:39,step:"5",maintOcs:7.5,comorb:["Nasal polyps"],plan:"Mepolizumab started",next:d(3)}),
-              V_(3,{type:"biologic",sc:[0,0,1,0],act:20,acq:1.2,fev1:66,fev1L:1.98,fvcL:3.05,eos:60,feno:30,step:"5",maintOcs:2.5,comorb:["Nasal polyps"],plan:"Good response; tapering OCS",next:isoAdd(today(),10)})]}),
-    base("05",{code:"DEMO-005", name:"Sara Abdelrahman (demo)", sex:"F", dob:"2016-04-08", age:"child", actionPlan:d(4), heightChecked:d(4),
-      visits:[V_(8,{type:"initial",sc:[1,1,0,1],act:null,fev1:78,step:"3",comorb:["Rhinitis"],plan:"Low-dose MART (budesonide-formoterol 80/4.5)",next:d(5)}),V_(4,{sc:[0,0,0,0],fev1:88,step:"3",comorb:["Rhinitis"],plan:"Controlled; continue",next:isoAdd(today(),20)})]}),
-    base("06",{code:"DEMO-006", name:"Adam Mustafa (demo)", sex:"M", dob:"2022-07-15", age:"pre", track:"-", dxConfirmed:false, dxEvidence:"",
-      visits:[V_(2,{type:"initial",sc:[1,1,0,0],step:"2",exac:1,ocs:1,ed:1,plan:"Daily low-dose ICS via spacer + mask",next:d(-0.5)})]}),
-    base("07",{code:"DEMO-007", name:"Huda Salih (demo)", sex:"F", dob:"1988-01-19", age:"adult", actionPlan:d(10), smoking:"never",
-      visits:[V_(10,{sc:[0,0,0,0],act:23,fev1:92,step:"4",plan:"Medium-dose MART",next:d(7)}),V_(6.5,{sc:[0,0,0,0],act:24,fev1:93,step:"4",plan:"Stable",next:d(3)}),V_(3,{sc:[0,0,0,0],act:24,fev1:95,step:"4",plan:"Controlled 6 months",next:d(-0.3)})]}),
-    base("08",{code:"DEMO-008", name:"Ibrahim Nour (demo)", sex:"M", dob:"1955-03-02", age:"adult", smoking:"former", dxEvidence:"BDR",
-      visits:[V_(5,{type:"initial",sc:[1,0,1,1],act:16,fev1:61,fev1L:1.71,fvcL:3.15,step:"4",comorb:["OSA","Anxiety/depression"],plan:"Asthma+COPD features: ICS-LABA + LAMA",next:d(2)})]})
-  ];
-}
-
-/* ---------------- clinical summary engine ---------------- */
-const VACC_DUE_DAYS = 365;
-function patientFacts(p){
-  const vs=sortV(p), l=vs[vs.length-1]||{}, L=P.level(l), ex12=P.within12(p,"exac"), ocs12=P.within12(p,"ocs"), ed12=P.within12(p,"ed")+P.within12(p,"adm"), icu12=P.within12(p,"icu");
-  const lastWith = k => [...vs].reverse().find(v=>v[k]!=null&&v[k]!=="");
-  const fevV=lastWith("fev1"), actV=lastWith("act")||lastWith("acq"), eosV=lastWith("eos"), fenoV=lastWith("feno");
-  const step=+l.step||0, onBio=!!(p.biologic&&p.biologic.name), bioMonths=onBio?(new Date()-new Date(p.biologic.start))/(864e5*30.4):0;
-  const oc=P.ocsSeries(p), cumOcs=oc.length?oc[oc.length-1].cum:0;
-  return {vs,l,L,ex12,ocs12,ed12,icu12,fevV,actV,eosV,fenoV,step,onBio,bioMonths,cumOcs,age:ageYears(p.dob)};
-}
-function completeness(p){
-  const F=patientFacts(p), items=[];
-  const add=(ok,en,ar)=>items.push({ok:!!ok,en,ar});
-  add(p.dxConfirmed && p.dxEvidence, "Diagnosis confirmed with an objective test (Box 1-2)", "تأكيد التشخيص باختبار موضوعي");
-  add(F.l.date && daysSince(F.l.date)<=365, "Asthma review in the last 12 months", "مراجعة الربو خلال آخر 12 شهرًا");
-  add(F.actV, "ACT or ACQ recorded", "تسجيل اختبار ACT أو ACQ");
-  add(F.l.step, "Current GINA treatment step recorded", "تسجيل خطوة العلاج الحالية حسب GINA");
-  add(F.fevV && daysSince(F.fevV.date)<=730, "Lung function in the last 2 years", "قياس وظائف الرئة خلال آخر سنتين");
-  add(F.l.tech, "Inhaler technique checked at last visit", "فحص تقنية استخدام البخاخ في آخر زيارة");
-  add(F.l.adh, "Adherence assessed at last visit", "تقييم الالتزام بالعلاج في آخر زيارة");
-  add(p.actionPlan && daysSince(p.actionPlan)<=365, "Written asthma action plan given / reviewed (12 months)", "خطة عمل مكتوبة للربو (خلال 12 شهرًا)");
-  add(p.smoking, "Smoking / vaping status recorded", "تسجيل حالة التدخين أو السجائر الإلكترونية");
-  add(Array.isArray(F.l.comorb), "Comorbidities reviewed", "مراجعة الأمراض المصاحبة");
-  if(p.age!=="pre") add(p.flu && daysSince(p.flu)<=VACC_DUE_DAYS, "Influenza vaccine in the last 12 months", "لقاح الإنفلونزا خلال آخر 12 شهرًا");
-  add(F.l.next, "Next review scheduled", "تحديد موعد المراجعة القادمة");
-  if(F.step>=4 || F.ex12>0) add(F.eosV || F.fenoV, "Type 2 biomarkers (eosinophils / FeNO) measured", "قياس مؤشرات النوع الثاني (الحمضات / FeNO)");
-  if(F.onBio) add(F.vs.some(v=>v.date>p.biologic.start && daysSince(p.biologic.start)-daysSince(v.date)>=100), "Biologic response reviewed (≥4 months)", "مراجعة الاستجابة للعلاج البيولوجي (بعد 4 أشهر على الأقل)");
-  if(+F.l.maintOcs>0 || F.ocs12>=2) add(p.ocsScreen && daysSince(p.ocsScreen)<=365, "OCS side-effect screening (bone, glucose, eyes) in 12 months", "فحص الآثار الجانبية للكورتيزون الفموي خلال 12 شهرًا");
-  if(p.age!=="adult") add(p.heightChecked && daysSince(p.heightChecked)<=365, "Height checked in the last 12 months", "قياس الطول خلال آخر 12 شهرًا");
-  const done=items.filter(i=>i.ok).length;
-  return {items, done, total:items.length, pct: items.length?Math.round(100*done/items.length):0};
-}
-function domains(p){
-  const F=patientFacts(p), D=[];
-  const d=(t,en,ar,sub,subAr)=>D.push({t,en,ar,sub,subAr});
-  if(!F.l.date){ d("", "Symptom control","السيطرة على الأعراض","No visits yet","لا توجد زيارات"); return D; }
-  d(F.L[1], "Symptom control","السيطرة على الأعراض", F.L[0]+(F.actV&&F.actV.act!=null?` · ACT ${F.actV.act}`:""), ({good:"مسيطر عليه جيدًا",warn:"مسيطر عليه جزئيًا",bad:"غير مسيطر عليه"})[F.L[1]]+(F.actV&&F.actV.act!=null?` · ACT ${F.actV.act}`:""));
-  const exT = F.icu12||F.ed12||F.ex12>=2||F.ocs12>=2 ? "bad" : F.ex12 ? "warn" : "good";
-  d(exT, "Exacerbation risk","خطر النوبات", `${F.ex12} exacerbation(s), ${F.ocs12} OCS course(s) in 12 mo${F.ed12?`, ${F.ed12} ED/admission`:""}`, `${F.ex12} نوبة، ${F.ocs12} دورة كورتيزون فموي خلال 12 شهرًا`);
-  if(F.fevV) d(+F.fevV.fev1<60?"bad":+F.fevV.fev1<80?"warn":"good", "Lung function","وظائف الرئة", `FEV1 ${F.fevV.fev1}% predicted (${fmtDate(F.fevV.date)})`, `FEV1 ‏${F.fevV.fev1}% من المتوقع`);
-  else d("warn","Lung function","وظائف الرئة","Not recorded","غير مسجلة");
-  d(F.l.tech==="ok"?"good":F.l.tech==="errors"?"bad":"warn", "Inhaler technique","تقنية البخاخ", F.l.tech==="ok"?"Correct":F.l.tech==="errors"?"Errors found":"Not checked", F.l.tech==="ok"?"صحيحة":F.l.tech==="errors"?"توجد أخطاء":"لم تُفحص");
-  d(F.l.adh==="good"?"good":F.l.adh==="partial"?"warn":F.l.adh==="poor"?"bad":"warn", "Adherence","الالتزام", F.l.adh||"Not assessed", ({good:"جيد",partial:"جزئي",poor:"ضعيف"})[F.l.adh]||"لم يُقيَّم");
-  d("info", "Treatment","العلاج", `GINA Step ${F.l.step||"?"} · ${p.track==="1"?"Track 1":p.track==="2"?"Track 2":"≤5 y"}${F.onBio?" · "+p.biologic.name:""}`, `الخطوة ${F.l.step||"?"} حسب GINA${F.onBio?" · "+p.biologic.name:""}`);
-  if(F.eosV||F.fenoV){ const t2=(F.eosV&&+F.eosV.eos>=150)||(F.fenoV&&+F.fenoV.feno>=20); d(t2?"warn":"good","Type 2 markers","مؤشرات النوع الثاني",[F.eosV?`Eos ${F.eosV.eos}/µL`:"",F.fenoV?`FeNO ${F.fenoV.feno} ppb`:""].filter(Boolean).join(" · "),[F.eosV?`الحمضات ${F.eosV.eos}`:"",F.fenoV?`FeNO ${F.fenoV.feno}`:""].filter(Boolean).join(" · ")); }
-  const ocsT = +F.l.maintOcs>0||F.cumOcs>=1 ? "bad" : F.cumOcs>=0.5||F.ocs12>=1 ? "warn" : "good";
-  d(ocsT, "OCS exposure","التعرض للكورتيزون الفموي", `${F.cumOcs.toFixed(2)} g recorded${+F.l.maintOcs>0?` · maintenance ${F.l.maintOcs} mg/d`:""}`, `${F.cumOcs.toFixed(2)} غرام مسجل`);
-  if(p.age!=="pre") d(p.flu&&daysSince(p.flu)<=VACC_DUE_DAYS?"good":"warn","Vaccination","التطعيم", p.flu&&daysSince(p.flu)<=VACC_DUE_DAYS?"Influenza up to date":"Influenza due", p.flu&&daysSince(p.flu)<=VACC_DUE_DAYS?"لقاح الإنفلونزا محدث":"لقاح الإنفلونزا مستحق");
-  if(p.age==="adult") d(p.smoking==="current"||p.smoking==="vaping"?"bad":p.smoking?"good":"warn","Smoking","التدخين", p.smoking||"Not recorded", ({never:"لا يدخن",former:"مدخن سابق",current:"مدخن حالي",vaping:"سجائر إلكترونية"})[p.smoking]||"غير مسجل");
-  return D;
-}
-/* prioritised recommendations: P1 act now, P2 this visit, P3 routine */
-function recommendations(p){
-  const F=patientFacts(p), R=[], l=F.l, step=F.step, kid=p.age!=="adult";
-  const r=(pri,en,ar,ref)=>R.push({pri,en,ar,ref});
-  if(!l.date){ r(1,"Record a first visit: symptoms, exacerbations, lung function, treatment step.","سجّل الزيارة الأولى: الأعراض والنوبات ووظائف الرئة وخطوة العلاج.","Box 2-1"); return R; }
-  if(F.icu12) r(1,"ICU admission in the last 12 months: flag as high risk of fatal asthma; specialist review.","دخول العناية المركزة خلال 12 شهرًا: خطر مرتفع للربو المميت، تُطلب مراجعة اختصاصي.","Box 9-1");
-  if(+l.exac>0 || l.type==="postexac") r(1,`After this exacerbation: ICS-containing treatment, ${p.age==="adult"?"MART with ICS-formoterol from Step 4 if ≥12 years, ":""}check triggers, technique and adherence; review within ${F.ed12?"2–7 days of ED/admission":"1–2 weeks"}.`, `بعد هذه النوبة: علاج يحتوي على الكورتيزون المستنشق${p.age==="adult"?" (علاج MART بالبوديزونيد-فورموتيرول من الخطوة 4)":""}، مراجعة المحفزات والتقنية والالتزام، والمتابعة خلال ${F.ed12?"2–7 أيام":"1–2 أسبوع"}.`,"Box 9-5");
-  if(F.ocs12>=2 || +l.maintOcs>0) r(1,"≥2 OCS courses/year or maintenance OCS: refer to severe asthma service; assess Type 2 biologic eligibility; OCS stewardship screening.","دورتان أو أكثر من الكورتيزون الفموي سنويًا أو استخدام مستمر: إحالة لعيادة الربو الشديد وتقييم أهلية العلاج البيولوجي وفحص الآثار الجانبية.","Box 3-8, 9-3");
-  if(F.fevV && +F.fevV.fev1<60) r(1,"FEV1 <60% predicted: high exacerbation risk; check adherence and technique, consider a 3-month high-dose ICS trial, refer if no improvement.","FEV1 أقل من 60%: خطر مرتفع للنوبات؛ راجع الالتزام والتقنية، وفكّر بتجربة جرعة عالية لمدة 3 أشهر، وأحِل إن لم يتحسن.","Box 3-5");
-  if(!p.dxConfirmed || !p.dxEvidence) r(kid&&p.age==="pre"?2:1, p.age==="pre"?"Diagnosis not yet confirmed: check the three criteria (recurrent wheeze, no alternative cause, response to treatment).":"Diagnosis not objectively confirmed: document variable airflow (BDR, PEF variability, challenge) — Box 1-4 if already on ICS.", p.age==="pre"?"التشخيص غير مؤكد: تحقق من المعايير الثلاثة (أزيز متكرر، لا سبب بديل، استجابة للعلاج).":"التشخيص غير مؤكد موضوعيًا: وثّق تغيّر تدفق الهواء (اختبار موسع القصبات أو تغير ذروة الجريان).","Box 1-2, 1-4, 10-2");
-  if(F.L[1]!=="good"){
-    if(l.tech==="errors"||(l.adh&&l.adh!=="good")) r(2,"Not well controlled: correct inhaler technique and adherence first, review triggers and comorbidities, reassess in 4–6 weeks before stepping up.","غير مسيطر عليه: صحّح تقنية البخاخ والالتزام أولًا، وراجع المحفزات والأمراض المصاحبة، وأعد التقييم خلال 4–6 أسابيع قبل رفع الخطوة.","Box 2-4, 4-7");
-    else if(step>=5) r(2,"Uncontrolled at Step 5: phenotype (eosinophils, FeNO, IgE), consider add-on biologic or switch class; minimise OCS.","غير مسيطر عليه في الخطوة 5: حدد النمط (الحمضات، FeNO، IgE) وفكّر بعلاج بيولوجي إضافي أو تغييره، مع تقليل الكورتيزون الفموي.","Box 8-3");
-    else r(2,`Consider stepping up to Step ${step+1} as a 2–3-month trial${p.track==="1"?" (MART at the new dose)":""}; return to previous step if no response.`,`فكّر برفع العلاج إلى الخطوة ${step+1} كتجربة لمدة 2–3 أشهر${p.track==="1"?" (MART بالجرعة الجديدة)":""}، والعودة للخطوة السابقة إن لم يستجب.`,"Box 4-6");
-  }
-  if(l.tech==="errors") r(2,"Inhaler technique errors: demonstrate physically, repeat 2–3 times, recheck in 4–6 weeks.","أخطاء في تقنية البخاخ: اشرح عمليًا وكرر 2–3 مرات وأعد الفحص خلال 4–6 أسابيع.","Box 5-2");
-  if(p.track==="2" && (F.ex12>0||F.L[1]!=="good") && p.age==="adult") r(2,"Track 2 with exacerbations or poor control: consider switching to Track 1 (ICS-formoterol reliever / MART).","المسار الثاني مع نوبات أو ضعف السيطرة: فكّر بالانتقال إلى المسار الأول (البوديزونيد-فورموتيرول كمسعف أو MART).","Box 4-6");
-  if(F.onBio){ if(F.bioMonths<4) r(2,`${p.biologic.name}: review response at 4 months (${fmtDate(isoAdd(p.biologic.start,122))}).`,`${p.biologic.name}: مراجعة الاستجابة بعد 4 أشهر.`,"Box 8-5"); else r(2,`${p.biologic.name}: review response every 3–6 months (exacerbations, OCS, ACT, FEV1); reduce OCS first if good response.`,`${p.biologic.name}: مراجعة الاستجابة كل 3–6 أشهر، وتقليل الكورتيزون الفموي أولًا عند الاستجابة الجيدة.`,"Box 8-5"); }
-  if((step>=4||F.ex12>0) && !F.eosV && !F.fenoV) r(2,"Measure blood eosinophils and FeNO to phenotype (repeat up to 3× on lowest OCS dose).","قِس الحمضات في الدم وFeNO لتحديد النمط (حتى 3 مرات على أقل جرعة كورتيزون).","Box 8-3");
-  if(step>=5 && !F.onBio && F.eosV && +F.eosV.eos>=150 && F.ex12>0) r(2,"Type 2-high severe asthma with exacerbations: assess biologic options (anti-IL-5/5R, anti-IL-4Rα, anti-TSLP, anti-IgE if allergic).","ربو شديد من النوع الثاني مع نوبات: قيّم خيارات العلاج البيولوجي.","Box 8-4");
-  if(p.smoking==="current"||p.smoking==="vaping") r(2,"Smoking/vaping: cessation support for the patient and household.","التدخين: دعم الإقلاع للمريض وأفراد الأسرة.","Box 3-6");
-  const cm=l.comorb||[];
-  if(cm.includes("Rhinitis")||cm.includes("Sinusitis")) r(3,"Rhinitis/rhinosinusitis: intranasal corticosteroid; consider allergy testing.","التهاب الأنف/الجيوب: كورتيزون أنفي، وفكّر بفحص الحساسية.","Section 6");
-  if(cm.includes("Obesity")) r(3,"Obesity: weight reduction plan with exercise; screen OSA.","السمنة: خطة لإنقاص الوزن مع الرياضة وفحص انقطاع النفس النومي.","Section 6");
-  if(cm.includes("GERD")) r(3,"GERD: treat only if symptomatic reflux.","الارتجاع: يُعالج فقط إذا كانت الأعراض موجودة.","Section 6");
-  if(cm.includes("Anxiety/depression")) r(3,"Anxiety/depression: screen and refer for psychological support.","القلق/الاكتئاب: فحص وإحالة للدعم النفسي.","Section 6");
-  if(cm.includes("OSA")) r(3,"OSA: confirm with sleep study; CPAP.","انقطاع النفس النومي: تأكيد بدراسة النوم وعلاج CPAP.","Section 6");
-  if(+l.maintOcs>0 || F.ocs12>=2) if(!(p.ocsScreen && daysSince(p.ocsScreen)<=365)) r(2,"OCS screening due: DEXA, HbA1c, BP, eye check; bone protection; steroid card.","فحص آثار الكورتيزون مستحق: كثافة العظام، السكر التراكمي، الضغط، فحص العين، وحماية العظام.","Box 9-3");
-  if(F.L[1]==="good" && F.ex12===0){ const firstGood=(()=>{let k=F.vs.length-1; while(k>=0&&P.level(F.vs[k])[1]==="good"&&!(+F.vs[k].exac)) k--; return F.vs[k+1];})(); if(firstGood && daysSince(firstGood.date)-daysSince(l.date)>=85 && step>1) r(3,"Controlled ≥3 months without exacerbations: consider stepping down (reduce ICS by 25–50%); never stop ICS completely.","مسيطر عليه 3 أشهر أو أكثر بدون نوبات: فكّر بخفض الخطوة (تقليل الكورتيزون المستنشق 25–50%) دون إيقافه كليًا.","Box 4-13"); }
-  if(!(p.actionPlan && daysSince(p.actionPlan)<=365)) r(3,"Provide or update a written asthma action plan.","قدّم أو حدّث خطة العمل المكتوبة للربو.","Box 9-2");
-  if(p.age!=="pre" && !(p.flu && daysSince(p.flu)<=VACC_DUE_DAYS)) r(3,"Influenza vaccine due; check COVID-19, pneumococcal and RSV per local schedule.","لقاح الإنفلونزا مستحق؛ راجع لقاحات كوفيد والمكورات الرئوية والفيروس المخلوي حسب الجدول المحلي.","p.101");
-  if(!F.fevV || daysSince(F.fevV.date)>730) r(3,"Lung function due (spirometry at least every 1–2 years).","قياس وظائف الرئة مستحق (مرة كل 1–2 سنة على الأقل).","Box 2-1");
-  if(kid && !(p.heightChecked && daysSince(p.heightChecked)<=365)) r(3,"Check height (at least yearly in children on ICS).","قِس الطول (سنويًا على الأقل للأطفال على الكورتيزون المستنشق).","Box 11-2");
-  if(!l.next) r(3,"Book the next review.","حدد موعد المراجعة القادمة.","Box 3-3");
-  return R.sort((a,b)=>a.pri-b.pri);
-}
-function followPlan(p){
-  const F=patientFacts(p), out=[], l=F.l;
-  const a=(en,ar,when,whenAr)=>out.push({en,ar,when,whenAr});
-  if(+l.exac>0||l.type==="postexac") a("Post-exacerbation review","مراجعة ما بعد النوبة",F.ed12?"Within 2–7 days after ED/admission":"Within 1–2 weeks",F.ed12?"خلال 2–7 أيام بعد الطوارئ/التنويم":"خلال 1–2 أسبوع");
-  if(F.onBio) a("Biologic response review","مراجعة الاستجابة للعلاج البيولوجي",F.bioMonths<4?"At 4 months after starting":"Every 3–6 months",F.bioMonths<4?"بعد 4 أشهر من البدء":"كل 3–6 أشهر");
-  if(+l.maintOcs>0) a("OCS taper review","مراجعة تخفيض الكورتيزون الفموي","Every 2–4 weeks","كل 2–4 أسابيع");
-  a("Asthma review","مراجعة الربو",F.L[1]==="good"?"Every 3–12 months while stable":"1–3 months after any treatment change",F.L[1]==="good"?"كل 3–12 شهرًا عند الاستقرار":"بعد 1–3 أشهر من أي تغيير في العلاج");
-  a("Spirometry","قياس التنفس","Every 1–2 years (3–6 months after starting ICS)","كل 1–2 سنة");
-  if(p.age!=="adult") a("Height","الطول","At least yearly","سنويًا على الأقل");
-  a("Technique, adherence, action plan","التقنية والالتزام وخطة العمل","Every visit","في كل زيارة");
-  return out;
-}
-
-/* ---------------- shared bits ---------------- */
-const LUNGS = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v12M20 18c0 6-8 6-10 14M20 18c0 6 8 6 10 14M14 25c-3 0-5 2-6 4M26 25c3 0 5 2 6 4" stroke="var(--primary)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
-function ringSvg(pct, size){ const s=size||64, r=s/2-6, c=2*Math.PI*r, col=pct>=80?"var(--good)":pct>=50?"var(--warn)":"var(--bad)";
-  return `<div class="ring" style="width:${s}px;height:${s}px"><svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="7"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${s/2} ${s/2})"/></svg><b>${pct}%</b></div>`; }
-const domHtml = (D, ar) => `<div class="doms">${D.map(x=>`<div class="dom"><span class="ld ${x.t}" aria-hidden="true"></span><span><b>${esc(ar?x.ar:x.en)}</b><span>${esc(ar?x.subAr:x.sub)}</span></span></div>`).join("")}</div>`;
-const recHtml = (R, ar, max) => `<div class="recs">${R.slice(0,max||R.length).map(x=>`<div class="rec"><span class="prio p${x.pri}">${ar?["","عاجل","هذه الزيارة","روتيني"][x.pri]:["","P1 · now","P2 · this visit","P3 · routine"][x.pri]}</span><span>${esc(ar?x.ar:x.en)}<small>GINA 2026 · ${esc(x.ref)}</small></span></div>`).join("")||`<p class="muted">${ar?"لا توجد توصيات.":"No open recommendations."}</p>`}</div>`;
-
-/* ---------------- PATIENT LIST v3 ---------------- */
-const PFILT3 = Object.assign({}, PFILT, { archived:["Archived", p=>p.archived] });
-V.patients = (filter="all") => {
-  const F=PFILT3[filter]||PFILT3.all, q=(store.get("psearch","")||"").toLowerCase();
-  const base = filter==="archived" ? P.all() : P.active();
-  const ps=base.filter(F[1]).filter(p=>!q||[p.code,p.name].join(" ").toLowerCase().includes(q));
-  return shell(`<div class="page-head"><div><span class="eyebrow">Follow-up</span><h1>Patients</h1></div>
-  <div class="row"><button class="btn" data-a="add">New patient</button>${P.all().some(p=>p.demo)?"":`<button class="btn ghost" data-a="loaddemo">Load demo patients</button>`}<a class="btn ghost" href="#settings">Backup</a></div></div>
-  <div class="row" style="margin-bottom:10px"><input type="text" id="psearch" placeholder="Search by name or ID…" value="${esc(store.get("psearch",""))}" aria-label="Search patients" style="max-width:320px"></div>
-  <div class="seg" style="margin-bottom:12px">${Object.entries(PFILT3).map(([k,v])=>`<a href="#patients-${k}" class="${k===filter?"on":""}">${esc(v[0])}</a>`).join("")}</div>
-  <div id="addForm" hidden class="card" style="margin-bottom:12px"><h3>New patient</h3><div class="fgrid" style="margin-top:8px">
-    <div class="field"><label for="np_code">Patient ID / MRN</label><input id="np_code" type="text" maxlength="24" placeholder="e.g. AM-104"></div>
-    <div class="field"><label for="np_name">Name or initials (optional)</label><input id="np_name" type="text" maxlength="60"></div>
-    <div class="field"><label for="np_sex">Sex</label><select id="np_sex"><option value="">—</option><option>F</option><option>M</option></select></div>
-    <div class="field"><label for="np_dob">Date of birth</label><input id="np_dob" type="date"></div>
-    <div class="field"><label for="np_age">Age group</label><select id="np_age"><option value="adult">Adult/adolescent 12+</option><option value="child">Child 6–11</option><option value="pre">Child ≤5</option></select></div>
-    <div class="field"><label for="np_track">Track</label><select id="np_track"><option value="1">Track 1 (ICS-formoterol)</option><option value="2">Track 2 (ICS-SABA/SABA)</option><option value="-">Not applicable (≤5 y)</option></select></div>
-    <div class="field"><label for="np_dx">Diagnosis confirmed by</label><select id="np_dx"><option value="">Not yet confirmed</option><option>BDR</option><option>PEF variability</option><option>Bronchial challenge</option><option>ICS trial response</option><option>Three criteria (≤5 y)</option></select></div>
-    <div class="field"><label for="np_smoke">Smoking</label><select id="np_smoke"><option value="">—</option><option value="never">Never</option><option value="former">Former</option><option value="current">Current</option><option value="vaping">Vaping</option></select></div>
-  </div><p class="muted" style="font-size:.84rem">Stored only on this device. Use initials or an ID if you prefer.</p>
-  <div class="row" style="margin-top:6px"><button class="btn" data-a="save">Save patient</button><button class="btn ghost" data-a="cancel">Cancel</button></div></div>
-  <div class="stack" style="gap:10px">${ps.length?ps.map(p=>{ const vs=sortV(p), last=vs[vs.length-1], f=P.flags(p), c=completeness(p), a=ageYears(p.dob);
-    return `<a class="prow3" href="#p-${p.id}"><span class="av">${esc((displayName(p)[0]||"?").toUpperCase())}</span><span style="min-width:0"><b style="font-family:var(--f-display);font-size:1.04rem">${esc(displayName(p))}</b>${p.demo?`<span class="badge-demo">DEMO</span>`:""}${p.archived?`<span class="badge-demo">ARCHIVED</span>`:""}
-    <span class="muted" style="display:block;font-size:.84rem">${esc(p.code)}${p.sex?" · "+esc(p.sex):""}${a!=null?" · "+a+" y":""} · ${esc(ageGroupLabel(p.age))} · ${vs.length} visit${vs.length!==1?"s":""} · last ${fmtDate(last&&last.date)}</span>
-    <span class="flags" style="margin-top:6px">${f.slice(0,4).map(x=>`<span class="pill ${x[1]}">${esc(x[0])}</span>`).join("")||`<span class="pill good">No flags</span>`}</span></span>${ringSvg(c.pct,48)}</a>`; }).join("")
-    : `<div class="card"><p>${P.all().length?"No patients match this view.":"No patients yet. Add your first patient, or load the demo cohort to explore."}</p>${P.all().length?"":`<div class="row" style="margin-top:8px"><button class="btn" data-a="add">Add a patient</button><button class="btn ghost" data-a="loaddemo">Load demo patients</button></div>`}</div>`}</div>`);
-};
-
-/* ---------------- PATIENT CHART v3 ---------------- */
-V.patient = id => {
-  const p=P.get(id); if(!p) return shell(`<p>Patient not found. <a href="#patients">Back</a></p>`);
-  const vs=sortV(p), Fx=patientFacts(p), c=completeness(p), R=recommendations(p), D=domains(p), oc=P.ocsSeries(p), ctrl=vs.map(v=>({date:v.date,s:P.level(v)[2]})), a=ageYears(p.dob);
-  const ch=(title,html,note)=>`<div class="card"><div class="eyebrow">${title}</div>${html}${note?`<p class="muted" style="font-size:.8rem">${note}</p>`:""}</div>`;
-  const types=[["routine","Routine follow-up","Control, risk, lung function, step"],["initial","Initial consultation","History, diagnosis, baseline"],["postexac","Post-exacerbation","ED/admission, OCS, triggers"],["severe","Severe asthma clinic","Phenotype, biomarkers, add-ons"],["biologic","Biologic review","Response at 4 months, then 3–6 monthly"]];
-  const nextActs = R.filter(r=>r.pri<=2).slice(0,4).map(r=>r.en);
-  if(Fx.l.next) nextActs.push(`Next review: ${fmtDate(Fx.l.next)}${Fx.l.next<today()?" (overdue)":""}`);
-  return shell(`<div class="crumbs"><a href="#patients">Patients</a>›<span>${esc(displayName(p))}</span></div>
-  <div class="card"><div class="pt-head"><span class="pt-ico">${LUNGS}</span><div style="flex:1;min-width:220px">
-    <h2>${esc(displayName(p))}${p.demo?`<span class="badge-demo">DEMO</span>`:""}${p.archived?`<span class="badge-demo">ARCHIVED</span>`:""}</h2>
-    <div class="muted" style="font-size:.9rem">ID ${esc(p.code)}${p.sex?" · "+esc(p.sex):""}${a!=null?` · ${a} y (${esc(p.dob)})`:""} · ${esc(ageGroupLabel(p.age))}</div>
-    <div class="tags"><span class="tag ${Fx.L[1]||""}">${esc(Fx.L[0]||"No visits")}</span>${Fx.l.step?`<span class="tag info">GINA Step ${esc(Fx.l.step)}</span>`:""}<span class="tag">${p.track==="1"?"Track 1 · ICS-formoterol":p.track==="2"?"Track 2":"≤5 years"}</span>${Fx.onBio?`<span class="tag info">${esc(p.biologic.name)}</span>`:""}${Fx.ex12?`<span class="tag ${Fx.ex12>=2?"bad":"warn"}">${Fx.ex12} exacerbation(s) · 12 mo</span>`:""}${+Fx.l.maintOcs>0?`<span class="tag bad">OCS ${esc(Fx.l.maintOcs)} mg/d</span>`:""}${p.smoking?`<span class="tag">${esc(p.smoking)} smoker</span>`.replace("never smoker","never smoked").replace("vaping smoker","vaping"):""}</div></div>
-    <div class="row noprint" style="align-items:flex-start">
-      <button class="btn sm" data-a="visit">New visit</button>
-      <select id="repSel" aria-label="Open a report" style="width:auto"><option value="">Report…</option>${REPORTS.map(r=>`<option value="${r[0]}">${esc(r[1])}</option>`).join("")}</select>
-      <a class="btn ghost sm" href="#s-${p.id}-ar" lang="ar">تقرير</a>
-      <a class="btn ghost sm" href="#s-${p.id}">PDF</a>
-      <button class="btn ghost sm" data-a="pjson">JSON</button><button class="btn ghost sm" data-a="pcsv">CSV</button>
-      <button class="btn ghost sm" data-a="edit">Edit</button><button class="btn ghost sm" data-a="archive">${p.archived?"Unarchive":"Archive"}</button><button class="btn ghost sm" data-a="del">Delete</button>
-    </div></div></div>
-  <div id="delConfirm" hidden class="callout bad"><b>Delete ${esc(displayName(p))} and all visits?</b> This cannot be undone. <div class="row" style="margin-top:8px"><button class="btn danger sm" data-a="delyes">Delete</button><button class="btn ghost sm" data-a="delno">Keep</button></div></div>
-  <div id="editForm" hidden class="card" style="margin-top:12px">${editForm3(p)}</div>
-  <div id="visitForm" hidden class="card" style="margin-top:12px">${visitForm2(p)}</div>
-  <a class="card row" href="#s-${p.id}" style="margin-top:12px;text-decoration:none;color:var(--ink);gap:14px">${ringSvg(c.pct)}<span style="flex:1;min-width:0"><b style="font-family:var(--f-display);font-size:1.08rem;color:var(--primary)">Patient summary &amp; care plan</b><br><span class="muted" style="font-size:.88rem">${c.done}/${c.total} file items done · ${R.filter(r=>r.pri<=2).length} priority recommendation${R.filter(r=>r.pri<=2).length===1?"":"s"}</span></span><span class="btn ghost sm">Summary &amp; PDF</span></a>
-  <div class="card" style="margin-top:12px">${domHtml(D)}<p class="muted" style="font-size:.8rem;margin-top:10px">Colours are display conventions based on GINA thresholds. They never replace clinical judgement.</p></div>
-  <div class="card" style="margin-top:12px"><h3>Next actions</h3><ul style="margin-top:6px">${nextActs.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>No open actions.</li>"}</ul></div>
-  <div class="card noprint" style="margin-top:12px"><h3>New record</h3><div class="rtiles" style="margin-top:10px">${types.map(t=>`<button type="button" class="rtile" data-vtype="${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></button>`).join("")}
-    <a class="rtile" href="#tool-plan" style="text-decoration:none;color:inherit"><b>Action plan</b><span>Generate, then mark as given in Edit</span></a></div></div>
-  <h3 style="margin:18px 0 10px">Trends</h3>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-    ${ch("ACT (5–25)",lineChart(vs,"act",{title:"ACT",min:5,max:25,ticks:[5,10,15,20,25],color:"var(--good)",band:[20,25],bandColor:"var(--good)"}),"Shaded: well controlled (20–25)")}
-    ${ch("GINA symptom control (criteria 0–4)",lineChart(ctrl,"s",{title:"control",min:0,max:4,ticks:[0,1,2,3,4],color:"var(--accent)"}),"0 well · 1–2 partly · 3–4 uncontrolled")}
-    ${ch("FEV1 % predicted",lineChart(vs,"fev1",{title:"FEV1",min:30,max:110,ticks:[40,60,80,100],unit:"%",color:"var(--primary)",band:[30,60],bandColor:"var(--bad)"}),"Shaded: &lt;60% (high risk)")}
-    ${ch("Exacerbations per visit interval",barChart(vs.map(v=>({label:new Date(v.date+"T00:00:00").toLocaleDateString(undefined,{month:"short",year:"2-digit"}),value:+v.exac||0})),{title:"Exacerbations",color:"var(--bad)"}))}
-    ${ch("Blood eosinophils (/µL)",lineChart(vs,"eos",{title:"eosinophils",min:0,max:Math.max(800,...vs.map(v=>+v.eos||0)),ticks:[0,150,300,600],color:"var(--c-violet)"}))}
-    ${ch("FeNO (ppb)",lineChart(vs,"feno",{title:"FeNO",min:0,max:Math.max(80,...vs.map(v=>+v.feno||0)),ticks:[0,25,50,75],color:"var(--c-cyan)"}))}
-    ${ch("Cumulative OCS (g prednisolone)",lineChart(oc,"cum",{title:"cumulative OCS",min:0,max:Math.max(1.2,...oc.map(o=>o.cum)),ticks:[0,0.5,1],color:"var(--c-red)",band:[0.5,Math.max(1.2,...oc.map(o=>o.cum))],bandColor:"var(--warn)"}),"Estimated from courses × "+(p.ocsCourseMg||200)+" mg + maintenance dose × days. Shaded ≥0.5 g.")}
-  </div>
-  <h3 style="margin:18px 0 10px">Records</h3>
-  <div class="stack" style="gap:8px">${vs.slice().reverse().map(v=>{const L=P.level(v), t=(VISIT_TYPES.find(x=>x[0]===v.type)||["","Routine follow-up"])[1];
-    return `<div class="vrow"><span class="ld ${L[1]}" aria-hidden="true"></span><span style="min-width:0"><b>${esc(t)}</b><small>${fmtDate(v.date)} · ${esc(L[0])}${v.act!=null&&v.act!==""?` · ACT ${esc(v.act)}`:""}${v.fev1!=null&&v.fev1!==""?` · FEV1 ${esc(v.fev1)}%`:""} · Step ${esc(v.step||"?")}${+v.exac?` · ${esc(v.exac)} exacerbation(s)`:""}${v.plan?" · "+esc(v.plan):""}</small></span><button class="btn ghost sm noprint" data-del-visit="${esc(v.date)}">Remove</button></div>`;}).join("")||`<p class="muted">No records yet. Choose a record type above.</p>`}</div>`);
-};
-function editForm3(p){
-  const sel=(id,opts,val)=>`<select id="${id}">${opts.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(val??"")===String(v)?"selected":""}>${esc(l)}</option>`;}).join("")}</select>`;
-  const f=(id,l,inner)=>`<div class="field"><label for="${id}">${l}</label>${inner}</div>`;
-  return `<h3>Patient details</h3><div class="fgrid" style="margin-top:8px">
-  ${f("pe_code","Patient ID / MRN",`<input id="pe_code" type="text" value="${esc(p.code)}">`)}
-  ${f("pe_name","Name or initials",`<input id="pe_name" type="text" value="${esc(p.name||"")}">`)}
-  ${f("pe_sex","Sex",sel("pe_sex",[["","—"],"F","M"],p.sex))}
-  ${f("pe_dob","Date of birth",`<input id="pe_dob" type="date" value="${esc(p.dob||"")}">`)}
-  ${f("pe_age","Age group",sel("pe_age",[["adult","Adult/adolescent 12+"],["child","Child 6–11"],["pre","Child ≤5"]],p.age))}
-  ${f("pe_track","Track",sel("pe_track",[["1","Track 1"],["2","Track 2"],["-","Not applicable"]],p.track))}
-  ${f("pe_dx","Diagnosis confirmed by",sel("pe_dx",[["","Not yet confirmed"],"BDR","PEF variability","Bronchial challenge","ICS trial response","Three criteria (≤5 y)"],p.dxConfirmed?p.dxEvidence||"BDR":""))}
-  ${f("pe_smoke","Smoking",sel("pe_smoke",[["","—"],["never","Never"],["former","Former"],["current","Current"],["vaping","Vaping"]],p.smoking))}
-  ${f("pe_ap","Action plan given (date)",`<input id="pe_ap" type="date" value="${esc(p.actionPlan||"")}">`)}
-  ${f("pe_flu","Influenza vaccine (date)",`<input id="pe_flu" type="date" value="${esc(p.flu||"")}">`)}
-  ${f("pe_covid","COVID-19 vaccine (date)",`<input id="pe_covid" type="date" value="${esc(p.covid||"")}">`)}
-  ${f("pe_pneumo","Pneumococcal vaccine",sel("pe_pneumo",[["","Not recorded"],["yes","Given"],["no","Not given"]],p.pneumo===true?"yes":p.pneumo===false?"no":""))}
-  ${f("pe_bio","Biologic",sel("pe_bio",[["","None"],"Omalizumab","Mepolizumab","Reslizumab","Benralizumab","Depemokimab","Dupilumab","Tezepelumab"],p.biologic&&p.biologic.name))}
-  ${f("pe_bios","Biologic start date",`<input id="pe_bios" type="date" value="${esc(p.biologic&&p.biologic.start||"")}">`)}
-  ${f("pe_ocsmg","mg prednisolone per OCS course",`<input id="pe_ocsmg" type="number" value="${esc(p.ocsCourseMg||200)}">`)}
-  ${f("pe_ocsscr","OCS side-effect screening (date)",`<input id="pe_ocsscr" type="date" value="${esc(p.ocsScreen||"")}">`)}
-  ${f("pe_ht","Height checked (date, children)",`<input id="pe_ht" type="date" value="${esc(p.heightChecked||"")}">`)}
-  </div><div class="field" style="margin-top:8px"><label for="pe_notes">Notes</label><textarea id="pe_notes">${esc(p.notes||"")}</textarea></div>
-  <div class="row" style="margin-top:8px"><button class="btn" data-a="saveedit3">Save details</button><button class="btn ghost" data-a="canceledit">Cancel</button></div>`;
-}
-function saveEdit3(p){
-  const g=id=>$("#"+id).value;
-  if(g("pe_code").trim()) p.code=g("pe_code").trim();
-  p.name=g("pe_name").trim(); p.sex=g("pe_sex"); p.dob=g("pe_dob"); p.age=g("pe_age"); p.track=g("pe_track");
-  p.dxEvidence=g("pe_dx"); p.dxConfirmed=!!p.dxEvidence; p.smoking=g("pe_smoke"); p.actionPlan=g("pe_ap"); p.flu=g("pe_flu"); p.covid=g("pe_covid");
-  p.pneumo = g("pe_pneumo")==="yes"?true:g("pe_pneumo")==="no"?false:undefined;
-  const bn=g("pe_bio"); p.biologic = bn?{name:bn,start:g("pe_bios")||today()}:null;
-  p.ocsCourseMg=+g("pe_ocsmg")||200; p.ocsScreen=g("pe_ocsscr"); p.heightChecked=g("pe_ht"); p.notes=g("pe_notes");
-}
-
-/* ---------------- SUMMARY & CARE PLAN (EN / AR) ---------------- */
-V.summary = (pid, lang) => {
-  const p=P.get(pid); if(!p) return shell(`<p>Patient not found. <a href="#patients">Back</a></p>`);
-  const ar = lang==="ar", Fx=patientFacts(p), c=completeness(p), R=recommendations(p), D=domains(p), plan=followPlan(p), l=Fx.l, a=ageYears(p.dob);
-  const T = ar ? {title:"ملخص المريض وخطة الرعاية", file:"اكتمال الملف", items:"بنود", clin:"الملخص السريري", dom:"الحالة حسب المجال", rec:"التوصيات حسب الأولوية", fu:"خطة المتابعة", what:"البند", when:"الموعد", by:"الطبيب", date:"التاريخ", id:"رقم المريض", age:"العمر", grp:"الفئة العمرية", foot:"دعم قرار سريري فقط، ولا يغني عن الحكم السريري. مبني على تقرير GINA 2026.", last:"آخر زيارة", step:"خطوة العلاج", ex:"النوبات (12 شهرًا)", ocs:"دورات الكورتيزون الفموي (12 شهرًا)", fev:"FEV1", bio:"العلاج البيولوجي", none:"لا يوجد", done:"مكتمل", miss:"ناقص"}
-                 : {title:"Patient summary & care plan", file:"File completeness", items:"items", clin:"Clinical summary", dom:"Status by domain", rec:"Prioritised recommendations", fu:"Follow-up plan", what:"What", when:"When", by:"Clinician", date:"Date", id:"Patient ID", age:"Age", grp:"Age group", foot:"Decision support only; clinical judgement applies. Based on GINA 2026.", last:"Last visit", step:"GINA step", ex:"Exacerbations (12 mo)", ocs:"OCS courses (12 mo)", fev:"FEV1", bio:"Biologic", none:"None", done:"Done", miss:"Missing"};
-  const grpAr = {adult:"بالغ/مراهق 12+",child:"طفل 6–11",pre:"طفل 5 سنوات أو أقل"}[p.age];
-  return shell(`<div class="crumbs noprint"><a href="#patients">Patients</a>›<a href="#p-${p.id}">${esc(displayName(p))}</a>›<span>Summary</span></div>
-  <div class="row noprint" style="margin-bottom:12px"><a class="btn ${ar?"ghost":""} sm" href="#s-${p.id}">English</a><a class="btn ${ar?"":"ghost"} sm" href="#s-${p.id}-ar" lang="ar">العربية</a>
-    <button class="btn sm" onclick="window.print()">Print / Save as PDF</button><button class="btn ghost sm" data-a="sumfile" data-lang="${ar?"ar":"en"}">Save report file</button><button class="btn ghost sm" data-copy="sum_main">Copy text</button></div>
-  <div class="report-card" id="sum_main" ${ar?'dir="rtl" lang="ar"':""}><div class="pwm" aria-hidden="true">${Array(10).fill(`<span>${AUTHOR}</span>`).join("")}</div>
-    <div class="plan-head"><div><div class="eyebrow">${T.title}</div><h2>${esc(displayName(p))}</h2><span class="muted" style="font-size:.86rem">${T.id} ${esc(p.code)}${p.sex?" · "+esc(p.sex):""}${a!=null?` · ${T.age} ${a}`:""} · ${esc(ar?grpAr:ageGroupLabel(p.age))}</span></div>
-      <div class="muted" style="font-size:.85rem">${T.date} ${esc(today())}<br>${T.by}: ${esc(clinician())}</div></div>
-    <div class="zone"><div class="row" style="gap:14px">${ringSvg(c.pct)}<div><h4 style="margin:0">${T.file}</h4><span class="muted">${c.done}/${c.total} ${T.items}</span></div></div>
-      <div style="margin-top:8px">${c.items.map(i=>`<div class="cl"><span class="${i.ok?"chk-done":"chk-miss"}">${i.ok?"✓":"✗"}</span><span>${esc(ar?i.ar:i.en)}</span></div>`).join("")}</div></div>
-    <div class="zone"><h4>${T.clin}</h4><table class="tbl">
-      <tr><td>${T.last}</td><td>${fmtDate(l.date)}</td><td>${T.step}</td><td>${esc(l.step||"—")}</td></tr>
-      <tr><td>ACT / ACQ</td><td>${esc(l.act??"—")} / ${esc(l.acq??"—")}</td><td>${T.fev}</td><td>${Fx.fevV?esc(Fx.fevV.fev1)+"%":"—"}</td></tr>
-      <tr><td>${T.ex}</td><td>${Fx.ex12}</td><td>${T.ocs}</td><td>${Fx.ocs12}${+l.maintOcs?` · ${esc(l.maintOcs)} mg/d`:""}</td></tr>
-      <tr><td>Eos / FeNO</td><td>${Fx.eosV?esc(Fx.eosV.eos):"—"} / ${Fx.fenoV?esc(Fx.fenoV.feno):"—"}</td><td>${T.bio}</td><td>${Fx.onBio?esc(p.biologic.name)+" ("+fmtDate(p.biologic.start)+")":T.none}</td></tr></table></div>
-    <div class="zone"><h4>${T.dom}</h4>${domHtml(D, ar)}</div>
-    <div class="zone"><h4>${T.rec}</h4>${recHtml(R, ar)}</div>
-    <div class="zone"><h4>${T.fu}</h4><table class="tbl"><thead><tr><th>${T.what}</th><th>${T.when}</th></tr></thead>${plan.map(x=>`<tr><td><b>${esc(ar?x.ar:x.en)}</b></td><td>${esc(ar?x.whenAr:x.when)}</td></tr>`).join("")}</table>
-      <p>${ar?"موعد المراجعة القادمة":"Next review booked"}: <b>${fmtDate(l.next)}</b></p></div>
-    <div class="plan-foot">${esc(T.foot)} · ${AUTHOR}</div></div>`);
-};
-function summaryFileHtml(pid, lang){
-  const p=P.get(pid), el=$("#sum_main"); if(!p||!el) return "";
-  const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
-  return `<!doctype html><html lang="${lang}" ${lang==="ar"?'dir="rtl"':""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(displayName(p))} — asthma summary</title><style>${css}</style></head><body style="padding:16px;background:#fff">${el.outerHTML}</body></html>`;
-}
-
-/* ---------------- DASHBOARD v3 ---------------- */
-function timeline(ps){
-  const W_=760,H=120,pl=20,pr=20, start=isoAdd(today(),-28), end=isoAdd(today(),56), span=84;
-  const x=d=>pl+(W_-pl-pr)*((daysSince(start)-daysSince(d))/span);
-  const ev=[]; ps.forEach(p=>{ const l=sortV(p).pop(); if(l&&l.next&&l.next>=start&&l.next<=end) ev.push({d:l.next,p,t:l.next<today()?"bad":"info"}); if(p.biologic&&p.biologic.name){ const r=isoAdd(p.biologic.start,122); if(r>=start&&r<=end) ev.push({d:r,p,t:"warn"}); } });
-  const ticks=[]; for(let k=0;k<=span;k+=14) ticks.push(isoAdd(start,k));
-  return `<svg class="chart tl" viewBox="0 0 ${W_} ${H}" role="img" aria-label="Reviews timeline">
-   <line x1="${pl}" x2="${W_-pr}" y1="60" y2="60" stroke="var(--line)" stroke-width="2"/>
-   ${ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="54" y2="66" stroke="var(--line)"/><text x="${x(t)}" y="86" text-anchor="middle">${esc(new Date(t+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"}))}</text>`).join("")}
-   <line x1="${x(today())}" x2="${x(today())}" y1="22" y2="96" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/><text x="${x(today())}" y="112" text-anchor="middle" style="fill:var(--accent);font-weight:700">today</text>
-   ${ev.map((e,i)=>`<a href="#p-${e.p.id}"><circle cx="${x(e.d)}" cy="${60-(i%3)*14-8}" r="7" fill="var(--${e.t==="info"?"primary":e.t})" stroke="var(--surface)" stroke-width="2"><title>${esc(displayName(e.p))}: ${e.t==="warn"?"biologic 4-month review":"review"} ${esc(fmtDate(e.d))}</title></circle></a>`).join("")}
-  </svg>${ev.length?"":`<p class="muted" style="font-size:.88rem">No dated reviews in this window.</p>`}`;
-}
-V.dash = () => {
-  const ps=P.active(), E=S.E, td=today(), in14=isoAdd(td,14), h=new Date().getHours();
-  const greet = h<12?"Good morning":h<17?"Good afternoon":"Good evening";
-  const lv=ps.map(p=>({p,F:patientFacts(p),fl:P.flags(p),R:recommendations(p),c:completeness(p)}));
-  const assessed=lv.filter(x=>x.F.l.date), well=assessed.filter(x=>x.F.L[1]==="good").length;
-  const k={ total:ps.length, wellPct: assessed.length?Math.round(100*well/assessed.length):null, ex:ps.reduce((s,p)=>s+P.within12(p,"exac"),0), sev:ps.reduce((s,p)=>s+P.within12(p,"ed")+P.within12(p,"adm"),0),
-    ocs:lv.filter(x=>x.F.ocs12>=2||+x.F.l.maintOcs>0).length, bio:lv.filter(x=>x.F.onBio).length, overdue:lv.filter(x=>x.F.l.next&&x.F.l.next<td).length, due:lv.filter(x=>x.F.l.next&&x.F.l.next>=td&&x.F.l.next<=in14).length,
-    avgFile: lv.length?Math.round(lv.reduce((s,x)=>s+x.c.pct,0)/lv.length):0 };
-  const tile=(n,l,f,tone,sub)=>`<a class="kpi ${tone||""}" href="#patients-${f}"><span class="kn num">${n}</span><span class="kl">${esc(l)}</span>${sub?`<span class="ks">${esc(sub)}</span>`:""}</a>`;
-  const att=lv.map(x=>({...x, red:x.fl.filter(f=>f[1]==="bad"), amb:x.fl.filter(f=>f[1]==="warn")})).filter(x=>x.red.length||x.amb.length).sort((a,b)=>b.red.length-a.red.length||b.amb.length-a.amb.length).slice(0,6);
-  const bundle=[["Written action plan (12 mo)",x=>x.p.actionPlan&&daysSince(x.p.actionPlan)<=365],["Technique checked",x=>x.F.l.tech],["ACT/ACQ recorded",x=>x.F.actV],["Lung function ≤2 years",x=>x.F.fevV&&daysSince(x.F.fevV.date)<=730],["Influenza vaccine (12 mo)",x=>x.p.age==="pre"||(x.p.flu&&daysSince(x.p.flu)<=365)],["Diagnosis confirmed",x=>x.p.dxConfirmed&&x.p.dxEvidence],["Smoking status recorded",x=>x.p.smoking||x.p.age!=="adult"]];
-  const ctrl=[["Well controlled","good"],["Partly controlled","warn"],["Uncontrolled","bad"]].map(([l,t])=>({label:l.split(" ")[0], value:lv.filter(x=>x.F.l.date&&x.F.L[0]===l).length, color:`var(--${t})`}));
-  const steps=["1","2","3","4","5"].map(s=>({label:"Step "+s, value:lv.filter(x=>String(x.F.l.step)===s).length}));
-  const box=store.get("leitner_"+S.edId,{}), mastered=E.learning.flashcards.filter(c=>(box[c.id]||1)>=5).length, ql=store.get("quizlog_"+S.edId,{right:0,total:0}), studied=Object.keys(prog.studied()).length;
-  const actsHtml=[["#patients","Patients","Add or open a patient","patients",""],["#emergency","Emergency","Stabilise first, document later","alert","emg"],["#tools","Tools",TOOLS.length+" calculators & algorithms","tools",""],["#learn","Learn",E.meta.modules.length+" GINA 2026 modules","learn",""],["#study-cases","Cases","Step-through clinical cases","study",""],["#study-quiz-all","Quiz","Board-style MCQs","study",""]];
-  return shell(`<section class="pulse"><svg class="bg" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M50 5v30M50 35c0 15-22 15-28 40M50 35c0 15 22 15 28 40M32 55c-8 0-14 6-18 12M68 55c8 0 14 6 18 12"/></svg>
-    <span class="eyebrow">Clinic pulse · ${esc(new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</span>
-    <h1 style="margin:4px 0 6px">${greet}, ${esc(clinician())}</h1>
-    <p>${ps.length?`${ps.length} active patient${ps.length===1?"":"s"} · ${att.filter(x=>x.red.length).length} need${att.filter(x=>x.red.length).length===1?"s":""} urgent attention · ${k.overdue} review${k.overdue===1?"":"s"} overdue`:"No patients yet. Add your first patient, or load the demo cohort to explore the dashboard."}</p>
-    <div class="row" style="margin-top:10px"><a class="btn" href="#patients" data-a="addfromdash">Add a patient</a>${P.all().some(p=>p.demo)?"":`<button class="btn ghost" data-a="loaddemo">Load demo patients</button>`}<a class="btn ghost" href="#tool-initial">New consultation</a></div></section>
-  <div class="kpis">
-    ${tile(k.total,"Active patients","all","","")}
-    ${tile(k.wellPct==null?"—":k.wellPct+"%","Well controlled","uncontrolled",k.wellPct==null?"":k.wellPct>=70?"good":"warn","at last visit")}
-    ${tile(k.ex,"Exacerbations · 12 mo","exac",k.ex?"warn":"good",k.sev+" ED / admission")}
-    ${tile(k.ocs,"OCS burden","ocs",k.ocs?"bad":"good","≥2 courses or maintenance")}
-    ${tile(k.bio,"On biologics","bio","","")}
-    ${tile(k.overdue,"Reviews overdue","overdue",k.overdue?"bad":"good",k.due+" due in 14 days")}
-    ${tile(k.avgFile+"%","File completeness","all",k.avgFile>=80?"good":"warn","average")}
-  </div>
-  <div class="acts">${actsHtml.map(a=>`<a class="act ${a[4]}" href="${a[0]}"><span class="ai">${ic(a[3]==="alert"?"alert":a[3],18)}</span><b>${esc(a[1])}</b><span>${esc(a[2])}</span></a>`).join("")}</div>
-  <div class="dash-grid">
-    <section class="card"><div class="row sp"><h3>Needs your attention</h3><span class="muted" style="font-size:.85rem">${att.length} patient${att.length===1?"":"s"}</span></div>
-      <div class="stack" style="gap:8px;margin-top:10px">${att.map(x=>`<a class="prow3" href="#p-${x.p.id}" style="box-shadow:none"><span class="ld ${x.red.length?"bad":"warn"}" style="margin:0"></span><span style="min-width:0"><b>${esc(displayName(x.p))}</b>${x.p.demo?`<span class="badge-demo">DEMO</span>`:""}<span class="flags" style="margin-top:5px">${x.red.concat(x.amb).slice(0,3).map(f=>`<span class="pill ${f[1]}">${esc(f[0])}</span>`).join("")}</span></span><span class="muted">›</span></a>`).join("")||`<p class="muted">Nobody flagged.</p>`}</div>
-      <p class="muted" style="font-size:.8rem;margin-top:8px">Order: red flags first (exacerbation, OCS burden, FEV1 &lt;60%, ICU), then amber items (control, technique, adherence, overdue review). Each reason is shown; there is no hidden score.</p></section>
-    <section class="card"><div class="row sp"><h3>Coming up</h3><span class="muted" style="font-size:.85rem">4 weeks back · 8 weeks ahead</span></div>${timeline(ps)}
-      <p class="muted" style="font-size:.8rem">Blue: planned review · red: overdue · amber: biologic 4-month response review (GINA Box 8-5).</p></section>
-    <section class="card"><h3>Care bundle</h3><p class="muted" style="font-size:.85rem">% of active patients meeting each GINA-based item</p>
-      <div class="stack" style="gap:8px;margin-top:8px">${bundle.map(([l,fn])=>{ const n=lv.filter(fn).length, pc=lv.length?Math.round(100*n/lv.length):0; return `<div><div class="row sp" style="font-size:.9rem"><span>${esc(l)}</span><b class="num">${pc}%</b></div><div class="bar"><i style="width:${pc}%;background:${pc>=80?"var(--good)":pc>=50?"var(--warn)":"var(--bad)"}"></i></div></div>`; }).join("")}</div></section>
-    <section class="card"><h3>Control at last visit</h3>${barChart(ctrl,{title:"Control at last visit",color:"var(--primary)"})}<h3 style="margin-top:10px">Current GINA step</h3>${barChart(steps,{title:"Patients by step",color:"var(--accent)"})}</section>
-  </div>
-  <div class="dash-grid" style="margin-top:14px">
-    <section class="card"><div class="row sp"><h3>Learning progress</h3><a href="#study" style="font-size:.85rem">Study</a></div>
-      <div class="row" style="gap:22px;margin-top:10px">${[["Topics",Math.round(100*studied/E.topics.length),`${studied}/${E.topics.length}`],["Flashcards",Math.round(100*mastered/E.learning.flashcards.length),`${mastered} mastered`],["Quiz",ql.total?Math.round(100*ql.right/ql.total):0,`${ql.total} answered`]].map(r=>`<div style="text-align:center">${ringSvg(r[1],72)}<div style="font-weight:700;font-size:.9rem;margin-top:4px">${r[0]}</div><div class="muted" style="font-size:.78rem">${r[2]}</div></div>`).join("")}</div></section>
-    <a class="hero-card" href="#updates" style="text-decoration:none;min-height:0"><span class="eyebrow">What's new in ${esc(S.edId)}</span><h3>${E.whatsnew.items.length} changes since GINA ${esc(E.whatsnew.previous)}</h3>
-      <ul style="margin:0;padding-left:1.1rem;font-size:.9rem">${E.whatsnew.items.slice(0,4).map(w=>`<li>${esc(w.title)}</li>`).join("")}</ul></a>
-  </div>`);
-};
-
-/* ---------------- EMERGENCY ---------------- */
-V.emergency = () => shell(`<section class="emg-hero"><span class="eyebrow" style="color:rgba(255,255,255,.85)">Emergency mode · GINA 2026 Box 9-4, 9-6, 12-5, 12-7</span>
-  <h1 style="margin:4px 0">Acute asthma: stabilise first, document later</h1>
-  <p>Life-threatening if any of these: start treatment now and call ICU / anaesthesia.</p>
-  <div class="lt-list"><span>Drowsy or confused</span><span>Cyanosis</span><span>Silent / quiet chest</span><span>SpO₂ &lt;92% on air</span><span>Unable to speak or drink</span><span>Exhaustion, rising PaCO₂</span></div></section>
-  <div class="grid g2">
-    <div class="card"><h3>Immediate treatment (≥6 years)</h3><ul>
-      <li><b>Anaphylaxis + asthma:</b> IM epinephrine first.</li>
-      <li><b>Salbutamol</b> 6–10 puffs + <b>ipratropium</b> 4 puffs by pMDI + spacer (or salbutamol 5 mg + ipratropium 0.25 mg nebulised), up to 3 times, 20–30 min apart. Shake before every puff.</li>
-      <li><b>Oxygen</b> only if SpO₂ &lt;92%; target 92–95%.</li>
-      <li><b>Systemic corticosteroid:</b> prednisolone 1 mg/kg (max 50 mg) adults; 1–2 mg/kg (max 40 mg) children 6–11.</li>
-      <li><b>IV magnesium sulfate</b> 2 g over 20 min if poor response with persistent hypoxaemia.</li>
-      <li>Avoid sedation. No routine antibiotics or aminophylline.</li></ul></div>
-    <div class="card"><h3>Children ≤5 years</h3><ul>
-      <li>Salbutamol 4+ puffs by spacer (or 2.5 mg nebulised), every 20 min up to 3 times.</li>
-      <li>Oxygen to keep SpO₂ ≥92%.</li>
-      <li>Prednisolone 1–2 mg/kg (max 20 mg &lt;2 y; 30 mg 2–5 y) or dexamethasone 0.3–0.6 mg/kg (max 12 mg).</li>
-      <li>Transfer: cyanosis, RR &gt;40, SpO₂ &lt;92%, quiet chest, no response to 3 doses.</li>
-      <li>Magnesium 40–50 mg/kg (max 2 g) over 10–20 min if ≥2 years and severe.</li></ul></div>
-  </div>
-  <h3 style="margin:18px 0 10px">Grade severity</h3><div class="widget" data-w="severity6"></div>
-  <h3 style="margin:18px 0 10px">PRAM (2–17 years)</h3><div class="widget" data-w="pram"></div>
-  <h3 style="margin:18px 0 10px">Weight-based doses</h3><div class="widget" data-w="ocscalc"></div>
-  <div class="row" style="margin-top:14px"><a class="btn ghost" href="#tool-vent">Ventilation helper</a><a class="btn ghost" href="#t-ex-disposition">Discharge / admission criteria</a><a class="btn ghost" href="#t-ex-icu">ICU and ventilation</a></div>`);
-
-/* ---------------- SETTINGS ---------------- */
-V.settings = () => {
-  const ps=P.all(), theme=store.get("theme","auto")||"auto", vinfo=store.get("vinfo",null);
-  return shell(`<div class="page-head"><div><span class="eyebrow">App</span><h1>Settings</h1></div></div>
-  <div class="grid g2">
-    <div class="card stack"><h3>Clinician</h3>
-      <div class="field"><label for="st_name">Name on reports</label><input id="st_name" type="text" value="${esc(clinician())}"></div>
-      <div class="row"><button class="btn sm" data-a="saveclin">Save</button></div>
-      <p class="muted" style="font-size:.84rem">The watermark “${AUTHOR}” is printed diagonally on every screen and report.</p></div>
-    <div class="card stack"><h3>Appearance</h3><div class="seg" data-theme-seg>${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<button type="button" data-th="${v}" class="${theme===v?"on":""}">${l}</button>`).join("")}</div></div>
-    <div class="card stack"><h3>Install on this device</h3><div id="instStatus"></div></div>
-    <div class="card stack"><h3>Updates</h3>
-      <p>App version <b>${APP_VERSION}</b> · build <span class="mono">${esc(APP_BUILD)}</span><br>Guideline: <b>${esc(edInfo(CFG.activeEdition).label)}</b> (${esc(edInfo(CFG.activeEdition).released)})</p>
-      <p class="muted" style="font-size:.86rem">The app checks for a newer version when opened, every 6 hours and when you return to it. GitHub checks ginasthma.org every Monday for a new report.</p>
-      <div class="row"><button class="btn sm" data-a="checkupd">Check for updates</button><a class="btn ghost sm" href="#updates">Update Centre</a></div><div id="updMsg">${vinfo?`<p class="muted" style="font-size:.84rem">Last check: ${esc(vinfo.at)}</p>`:""}</div></div>
-  </div>
-  <div class="card stack" style="margin-top:14px"><h3>Patient data</h3>
-    <p class="muted" style="font-size:.9rem">${ps.length} patient${ps.length===1?"":"s"} saved in this browser on this device only. Nothing is sent to a server. Save a backup file regularly and to move patients to another device.</p>
-    <div class="row"><button class="btn" data-a="bkfile">Save backup file</button><label class="btn ghost" for="bk_file2" style="cursor:pointer">Restore from file</label><input id="bk_file2" type="file" accept=".json,application/json" hidden><button class="btn ghost" data-a="allcsv">Export all visits (CSV)</button></div>
-    <div id="bkMsg2"></div>
-    <div class="row">${ps.some(p=>p.demo)?`<button class="btn ghost" data-a="rmdemo">Remove demo patients</button>`:`<button class="btn ghost" data-a="loaddemo">Load demo patients</button>`}<button class="btn ghost" data-a="wipe">Erase all patients…</button></div>
-    <div id="wipeConfirm" hidden class="callout bad"><b>Erase all ${ps.length} patients from this device?</b> Save a backup first; this cannot be undone. <div class="row" style="margin-top:8px"><button class="btn danger sm" data-a="wipeyes">Erase</button><button class="btn ghost sm" data-a="wipeno">Cancel</button></div></div>
-    <p class="muted" style="font-size:.84rem"><a href="#pbackup">Copy/paste backup</a> is still available for devices that cannot save files.</p></div>
-  <div class="card" style="margin-top:14px"><h3>About</h3><p>GINA Asthma Mastery — decision support and learning for asthma care, by ${AUTHOR}. Based on ${esc(edInfo(CFG.activeEdition).source)}. Other guidelines and app conventions are labelled.</p>
-    <p class="muted" style="font-size:.86rem">Educational and decision-support tool. It does not replace clinical judgement, local guidelines, product information or the official GINA report. Not affiliated with or endorsed by the Global Initiative for Asthma.</p></div>`);
-};
-
-/* ---------------- INSTALL (PWA) ---------------- */
-const INSTALL = (() => {
-  let deferred=null; const ua=navigator.userAgent||"";
-  const isIos=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), isSamsung=/SamsungBrowser/i.test(ua), isAndroid=/android/i.test(ua), isFirefox=/firefox/i.test(ua);
-  const installed=()=>window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-  const steps=()=> isIos?["Open this page in Safari.","Tap the Share button (square with an arrow).","Choose “Add to Home Screen”, then “Add”."]
-    : isSamsung?["Tap the menu (≡) at the bottom.","Choose “Add page to” → “Home screen”.","Open “Asthma Mastery” from your home screen."]
-    : isAndroid?["Tap the menu ⋮ at the top right of Chrome.","Choose “Install app” (or “Add to Home screen” → “Install”).","Open “Asthma Mastery” from your home screen or app drawer."]
-    : isFirefox?["Firefox on a computer cannot install web apps.","Open this page in Chrome or Edge, then click the install icon in the address bar."]
-    : ["Chrome / Edge: click the install icon at the right of the address bar (a screen with an arrow).","Or menu ⋮ → “Cast, save and share” → “Install page as app”."];
-  function refresh(){ const b=$("#installBtn"); if(b) b.hidden=installed(); const s=$("#instStatus"); if(s) s.innerHTML = installed()
-      ? `<div class="result good"><div class="big">Installed</div><p>You are using the installed app. Open it from your home screen or app list.</p></div>`
-      : `<p>Install Asthma Mastery for its own icon, full-screen window and offline use.</p><div class="row"><button class="btn" data-a="install">Install app</button></div><ol class="steps-list">${steps().map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`; }
-  function sheet(){ const bg=document.createElement("div"); bg.className="modal-bg";
-    bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="iTitle"><span class="eyebrow">Install app</span><h2 id="iTitle" style="margin:6px 0 8px">Add Asthma Mastery to this device</h2><ol class="steps-list">${steps().map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted" style="font-size:.86rem">Once installed it opens full screen with its own icon and works offline. Long-press the icon on Android for Patients, Emergency and Tools shortcuts.</p><button class="btn" id="iOk" style="margin-top:8px">OK</button></div>`;
-    document.body.appendChild(bg); const close=()=>bg.remove(); $("#iOk").onclick=close; bg.addEventListener("click",e=>{ if(e.target===bg) close(); }); }
-  async function install(){ if(deferred){ deferred.prompt(); const r=await deferred.userChoice.catch(()=>({outcome:"dismissed"})); deferred=null; if(r.outcome!=="accepted") toast("Install cancelled. You can install later from Settings."); refresh(); } else sheet(); }
-  function start(){
-    window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferred=e; refresh(); });
-    window.addEventListener("appinstalled", ()=>{ deferred=null; refresh(); toast("Installed. Open “Asthma Mastery” from your home screen."); });
-    if("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname!=="") navigator.serviceWorker.register("/sw.js").catch(()=>{});
-    refresh();
-  }
-  return {start, install, refresh, installed};
-})();
-
-/* ---------------- AUTOMATIC UPDATES ---------------- */
-const UPDATER = (() => {
-  async function check(manual){
-    if(!/^https?:$/.test(location.protocol)) { if(manual) toast("Update check needs the online app"); return; }
-    try{
-      const r=await fetch("/version.json?ts="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(r.status);
-      const v=await r.json(); store.set("vinfo",{at:new Date().toLocaleString(), build:v.build});
-      const bar=$("#ubar"); let html="";
-      if(v.build && APP_BUILD!=="__BUILD__" && v.build!==APP_BUILD) html+=`<div class="ub"><span>A new version of the app is available (${esc(v.appVersion||"")}). Your patients are kept.</span><button class="btn sm" data-a="reloadapp">Update now</button></div>`;
-      const g=v.latestKnownGuideline, cur=v.guideline;
-      if(g && cur && +g.year>+cur.year) html+=`<div class="ub warn"><span>${esc(g.title||("GINA "+g.year))} has been published. This app still follows ${esc(cur.id||"GINA "+cur.year)} until its content is reviewed and updated.</span><a class="btn ghost sm" href="${esc(g.url||"https://ginasthma.org/reports/")}" target="_blank" rel="noopener">Open GINA</a></div>`;
-      if(bar) bar.innerHTML=html;
-      if(manual){ const m=$("#updMsg"); if(m) m.innerHTML=`<p class="callout ${html?"warn":"good"}">${html?"An update is available: see the banner at the top.":"You have the latest version."}</p>`; }
-    }catch(e){ if(manual) toast("Could not check for updates (offline?)"); }
-  }
-  function start(){ check(false); setInterval(()=>check(false), 6*3600e3); document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible"){ const last=store.get("vlast",0); if(Date.now()-last>15*60e3){ store.set("vlast",Date.now()); check(false); } } }); }
-  return {start, check};
-})();
-
-/* ---------------- v3 events ---------------- */
-document.addEventListener("click", e=>{
-  const a=e.target.closest("[data-a]"), vt=e.target.closest("[data-vtype]"), th=e.target.closest("[data-th]");
-  const r=location.hash.slice(1);
-  if(vt && r.startsWith("p-")){ const f=$("#visitForm"); f.hidden=false; const s=$("#v_type"); if(s) s.value=vt.dataset.vtype; f.scrollIntoView({behavior:"smooth",block:"start"}); return; }
-  if(th){ const v=th.dataset.th; store.set("theme",v); if(v==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",v); $$("[data-th]").forEach(b=>b.classList.toggle("on",b===th)); updateThemeBtn(); return; }
-  if(!a) return; const act=a.dataset.a;
-  if(act==="loaddemo"){ const ps=P.all(); if(!ps.some(p=>p.demo)){ P.save(ps.concat(demoCohort())); toast("8 fictional demo patients loaded"); } render(); }
-  else if(act==="rmdemo"){ P.save(P.all().filter(p=>!p.demo)); toast("Demo patients removed"); render(); }
-  else if(act==="addfromdash"){ e.preventDefault(); location.hash="patients"; setTimeout(()=>{ const f=$("#addForm"); if(f){ f.hidden=false; $("#np_code").focus(); } },80); }
-  else if(act==="archive"){ P.update(r.slice(2), p=>{ p.archived=!p.archived; }); toast("Updated"); render(); }
-  else if(act==="saveedit3"){ P.update(r.slice(2), saveEdit3); toast("Details saved"); render(); }
-  else if(act==="pjson"){ const p=P.get(r.slice(2)); download(`asthma-${p.code}.json`, JSON.stringify(p,null,1), "application/json"); }
-  else if(act==="pcsv"){ const p=P.get(r.slice(2)); download(`asthma-${p.code}-visits.csv`, visitsCSV([p]), "text/csv"); }
-  else if(act==="allcsv"){ download(`asthma-all-visits-${today()}.csv`, visitsCSV(P.all()), "text/csv"); }
-  else if(act==="bkfile"){ download(`asthma-mastery-backup-${today()}.json`, JSON.stringify({app:"gina-asthma-mastery",version:APP_VERSION,exported:new Date().toISOString(),patients:P.all()},null,1), "application/json"); }
-  else if(act==="sumfile"){ const m=r.match(/^s-([A-Za-z0-9]+)/); if(m){ const p=P.get(m[1]); download(`asthma-summary-${p.code}-${a.dataset.lang}.html`, summaryFileHtml(m[1], a.dataset.lang), "text/html"); } }
-  else if(act==="saveclin"){ store.set("clinician", $("#st_name").value.trim()||AUTHOR); toast("Saved"); render(); }
-  else if(act==="wipe"){ $("#wipeConfirm").hidden=false; }
-  else if(act==="wipeno"){ $("#wipeConfirm").hidden=true; }
-  else if(act==="wipeyes"){ P.save([]); toast("All patients erased"); render(); }
-  else if(act==="install"){ INSTALL.install(); }
-  else if(act==="checkupd"){ UPDATER.check(true); }
-  else if(act==="reloadapp"){ (navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(g=>g&&g.update()):Promise.resolve()).finally(()=>location.reload()); }
-});
-document.addEventListener("change", e=>{
-  if(e.target.id==="repSel" && e.target.value){ location.hash=`r-${location.hash.slice(3)}-${e.target.value}`; }
-  if(e.target.id==="bk_file2" && e.target.files[0]){ const fr=new FileReader(); fr.onload=()=>{ const msg=$("#bkMsg2");
-    try{ const d=JSON.parse(fr.result); const arr=Array.isArray(d)?d:d.patients; if(!Array.isArray(arr)) throw new Error("No patient list found"); arr.forEach(p=>{ if(!p.id||!p.code||!Array.isArray(p.visits)) throw new Error("A record is missing id, code or visits"); });
-      const cur=P.all(), ids=new Set(cur.map(p=>p.id)); P.save(cur.concat(arr.filter(p=>!ids.has(p.id)))); msg.innerHTML=`<div class="callout good">Restored ${arr.filter(p=>!ids.has(p.id)).length} patient(s); ${arr.filter(p=>ids.has(p.id)).length} already present were kept.</div>`;
-    }catch(err){ msg.innerHTML=`<div class="callout bad">Could not read that backup: ${esc(err.message)}.</div>`; } }; fr.readAsText(e.target.files[0]); }
-});
-document.addEventListener("input", e=>{ if(e.target.id==="psearch"){ store.set("psearch", e.target.value); clearTimeout(window.__ps); window.__ps=setTimeout(()=>{ const pos=e.target.selectionStart; render(); const i=$("#psearch"); if(i){ i.focus(); i.setSelectionRange(pos,pos);} },220); } });
-function updateThemeBtn(){ const t=store.get("theme","auto")||"auto", l=$("#themeLbl"); if(l) l.textContent = t==="auto"?"Auto theme":t==="dark"?"Dark theme":"Light theme"; }
 
 /* =====================================================================
    ROUTER + EVENTS
@@ -2489,14 +2213,11 @@ async function render(){
   else if(r==="study") html=V.study();
   else if(r.startsWith("study-flash-")){ html=V.flash(); after=()=>runFlash(r.slice(12)); }
   else if(r.startsWith("study-quiz-")){ html=V.quiz(); after=()=>runQuiz(r.slice(11)); }
+  else if(r==="study-exam"){ html=V.quiz(); after=()=>runQuiz("exam"); }
   else if(r==="study-cases") html=V.cases();
   else if(r.startsWith("study-case-")){ html=V.casePage(); after=()=>runCase(r.slice(11)); }
   else if(r==="updates"){ html=V.updates(); after=fillDiff; }
   else if(r==="search") html=V.search();
-  else if(r==="emergency") html=V.emergency();
-  else if(r==="settings"){ html=V.settings(); after=()=>INSTALL.refresh(); }
-  else if(r==="menu") html=V_MENU();
-  else if(r.startsWith("s-")){ const m=r.match(/^s-([A-Za-z0-9]+?)(-ar)?$/); html = m?V.summary(m[1], m[2]?"ar":"en"):V.dash(); }
   else html=V.dash();
   view.innerHTML = `<div class="view">${html}</div>`;
   nav(); mountWidgets(view); if(after) after();
@@ -2512,10 +2233,8 @@ document.addEventListener("click", e=>{
   const act=a.dataset.a;
   if(act==="add"){ $("#addForm").hidden=false; $("#np_code").focus(); }
   else if(act==="cancel"){ $("#addForm").hidden=true; }
-  else if(act==="save"){ const code=$("#np_code").value.trim(); if(!code){ $("#np_code").focus(); toast("Enter an ID or initials"); return; }
-    const g=id=>{ const el=$("#"+id); return el?el.value:""; };
-    const ps=P.all(); const p={id:uid(), code, name:g("np_name").trim(), sex:g("np_sex"), dob:g("np_dob"), age:g("np_age")||"adult", track:g("np_track")||"1", dxEvidence:g("np_dx"), dxConfirmed:!!g("np_dx"), smoking:g("np_smoke"), ocsCourseMg:200, notes:"", visits:[]};
-    ps.unshift(p); P.save(ps); location.hash="p-"+p.id; toast("Patient saved"); }
+  else if(act==="save"){ const code=$("#np_code").value.trim(); if(!code){ $("#np_code").focus(); toast("Enter initials or an ID"); return; }
+    const ps=P.all(); const p={id:uid(), code, age:$("#np_age").value, track:$("#np_track").value, dxConfirmed:$("#np_dx").value==="1", notes:"", visits:[]}; ps.unshift(p); P.save(ps); location.hash="p-"+p.id; toast("Patient saved"); }
   else if(act==="visit"){ $("#visitForm").hidden=false; $("#v_date").focus(); }
   else if(act==="cancelvisit"){ $("#visitForm").hidden=true; }
   else if(act==="savevisit"){ const ps=P.all(), p=ps.find(x=>x.id===r.slice(2)); saveVisit2(p); P.save(ps); render(); toast("Visit saved"); }
@@ -2563,7 +2282,7 @@ function disclaimer(){
 
 window.addEventListener("hashchange", render);
 (async function boot(){
-  try{ S.E = mergeConsultant(await loadEdition(S.edId)); $("#edBadge").textContent = edInfo(S.edId).label; render(); INSTALL.start(); UPDATER.start(); }
+  try{ await loadLocalPacks(); S.E = mergeConsultant(await loadEdition(S.edId)); $("#edBadge").textContent = edInfo(S.edId).label; render(); INSTALL.start(); UPDATER.start(); }
   catch(err){ $("#view").innerHTML=`<div class="callout bad"><b>Content could not be loaded.</b> ${esc(err.message)}. Check that the <span class="mono">content/</span> folder sits next to index.html.</div>`; }
 })();
 })();

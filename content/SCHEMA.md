@@ -93,3 +93,23 @@ the "What's new quiz" picks these up automatically.
 ```js
 { previous: "2025", ref, items: [ { area, title, text, module } ] }
 ```
+
+## studybank.js (optional, v4)
+
+`GINA.register("<edition>", "studybank", { flashcards:[…], mcqs:[…], cases:[…] })` — same item shapes as `learning.js`. Merged into the learning set at load time (duplicate ids are ignored). Use it for extra study items without touching `learning.js`.
+
+## Edition packs (load a new edition inside the app)
+
+An edition pack is one JSON file that holds a whole edition:
+
+```json
+{ "format": "gina-edition-pack", "version": 1,
+  "edition": { "id": "2027", "label": "GINA 2027", "released": "May 2027", "source": "Global Strategy for Asthma Management and Prevention, 2027 update" },
+  "parts": { "meta": {…}, "topics": […], "data": {…}, "learning": {…}, "whatsnew": {…}, "consultant": {…}, "studybank": {…} } }
+```
+
+- Get a template from **Update Centre → Download pack template**: it is the current edition in pack form.
+- `meta`, `topics`, `data`, `learning` and `whatsnew` are required; `consultant` and `studybank` are optional.
+- Any data table (doses, criteria, algorithms) missing from the pack is carried over from the built-in edition, so every tool keeps working. The app lists what it carried over.
+- Load it with **Update Centre → Load a new edition file**. It is stored in this browser (IndexedDB), can be made active, and can be removed. The built-in edition stays available as an archive, and the automatic comparison lists changed topics and tables.
+- For everyone (all devices), add the edition as a `content/gina-YYYY/` folder and list it in `config.js` instead; Vercel publishes it and open copies show an *Update now* banner.

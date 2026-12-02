@@ -60,19 +60,23 @@ local guidelines, product information or the official GINA report.
 Not affiliated with or endorsed by the Global Initiative for Asthma.
 GINA content is copyrighted; keep use personal or educational unless permission is obtained.
 
-## Version 3 (December 2026)
+## Version 4 (December 2026)
 
-- **New design**: gradient app bar with top navigation, red Emergency button, Install app button, auto/light/dark theme; bottom tab bar on phones (Home, Patients, Learn, Tools, More).
-- **Patients like the COPD GOLD app**: name, ID/MRN, sex, date of birth, smoking, how the diagnosis was confirmed, action plan, vaccines, OCS screening and height dates; archive; search; 8 fictional demo patients (Settings or Patients → *Load demo patients*).
-- **Patient chart**: file-completeness ring, status by domain (control, exacerbation risk, lung function, technique, adherence, Type 2 markers, OCS, vaccination, smoking), next actions, new-record tiles, trends and records.
-- **Summary & care plan** (`#s-<id>`, Arabic `#s-<id>-ar`): checklist, prioritised recommendations (P1 now · P2 this visit · P3 routine) with GINA box references, follow-up plan; print / save as PDF, save report file, JSON and CSV export.
-- **Dashboard**: clinic pulse, KPIs, quick tiles, needs-your-attention list (reasons shown, no hidden score), coming-up timeline, care bundle.
-- **Emergency mode** and **Settings** (clinician name, theme, install, backup file / restore, CSV export, demo data, erase, update check).
-
-## Install on Android (and other devices)
-
-Open https://gina-asthma-mastery.vercel.app in Chrome and tap **Install app** (or menu ⋮ → *Install app*). It gets its own icon, opens full screen, works offline and offers long-press shortcuts (Patients, Emergency, Tools). iPhone: Safari → Share → *Add to Home Screen*.
+- **Design**: the classic layout (side menu on computers, bottom tabs on phones) with a cleaner, lighter style.
+- **Study**:
+  - flashcards with spaced repetition (Again / Hard / Good / Easy), a flip animation, stars and keyboard shortcuts
+  - practice quizzes with shuffled options and explanations
+  - a timed exam mode (40 questions, 60 minutes) with review and a score for each module
+  - sets for missed, starred, unseen and "what's new" questions
+  - progress by module, a "focus next" list of weak areas and a day streak
+  - a "test yourself" box at the end of every topic
+  - the expanded bank (`content/gina-2026/studybank.js`), giving 183 flashcards, 112 MCQs and 11 cases in total
+- **New GINA editions**:
+  - a weekly guideline watch with an in-app banner
+  - a folder-based edition update for everyone
+  - **edition packs** you can load in Update Centre for immediate use on one device (see `content/SCHEMA.md`)
+- **Install**: an *Install app* button on Android, iPhone and desktop; offline use; automatic *Update now* banner after each deploy.
 
 ## Automatic updates
 
-`version.json` holds the app build and guideline. The app checks it when opened, every 6 hours and when you return to it, and shows an *Update now* banner after each new deploy. The `GINA guideline watch` GitHub Action checks ginasthma.org every Monday; when a newer report appears it records it in `version.json` (the app shows a banner) and opens an issue so the content is reviewed before it changes. **When you change `index.html`, update the `APP_BUILD` value in it and `build` in `version.json` to the same new number.**
+`version.json` holds the app build and the latest known GINA report. The app checks it on opening, every 6 hours and when you return to it. The `GINA guideline watch` GitHub Action checks ginasthma.org every Monday, records a new report in `version.json` and opens an issue for review. **When you change `index.html`, set `APP_BUILD` in it and `build` in `version.json` to the same new number.**

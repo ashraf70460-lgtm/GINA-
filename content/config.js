@@ -21,7 +21,7 @@ window.GINA.config = {
       released: "May 2026",
       source: "Global Strategy for Asthma Management and Prevention, 2026 update",
       folder: "content/gina-2026",
-      files: ["meta.js", "topics.js", "data.js", "learning.js", "whatsnew.js", "consultant.js"]
+      files: ["meta.js", "topics.js", "data.js", "learning.js", "whatsnew.js", "consultant.js", "studybank.js"]
     }
     /* Example for the next edition:
     ,{ id: "2027", label: "GINA 2027", released: "May 2027",

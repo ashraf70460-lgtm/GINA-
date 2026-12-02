@@ -1,7 +1,7 @@
 {
-  "appVersion": "3.0.0",
-  "build": "202612011745",
-  "notes": "New design, COPD-style patient chart, summary and care plan (English/Arabic), dashboard, emergency mode, settings, installable app with offline use and automatic updates",
+  "appVersion": "4.0.0",
+  "build": "202612021707",
+  "notes": "Classic design refreshed, upgraded study section (spaced-repetition flashcards, exam mode, more questions and cases) and in-app loading of new GINA editions",
   "guideline": {
     "id": "GINA 2026",
     "year": 2026,
